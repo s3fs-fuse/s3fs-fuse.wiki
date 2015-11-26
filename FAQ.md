@@ -1,4 +1,5 @@
-# FAQ PAGE
+# Frequently Asked Questions
+### At any time, let's continue to update.
 
  * Q:What do I need to know?
   * /usr/bin/s3fs
