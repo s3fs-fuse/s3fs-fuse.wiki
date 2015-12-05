@@ -34,9 +34,6 @@
  * Q: s3fs uses x-amz-meta custom meta headers... will s3fs clobber any existing x-amz-meta custom header headers?
   * A: No!
 
- * Q: I renamed a folder and now all of the files in that folder are gone! What the?!?
-  * A: Rename it back and your files will be back. s3fs does not support deep directory rename and doesn't check for it either.
-
  * Q: I have 'Check bucket failed' errors when trying to mount an S3-like storage, what now ?
   * A: try using the use_path_request_style option.
 
