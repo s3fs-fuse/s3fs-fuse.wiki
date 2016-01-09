@@ -165,9 +165,6 @@ AWSSSECKEYS environment is as same as this file contents.
  * **parallel_count** (default="5")
   * number of parallel request for downloading/uploading large objects. s3fs uploads large object(over 20MB) by multipart post request, and sends parallel requests. This option limits parallel request count which s3fs requests at once.
 
- * **fd_page_size** (default="52428800"(50MB))
-  * number of internal management page size for each file discriptor.
-
  * **enable_content_md5** (default is disable)
   * verifying  uploaded  data  without  multipart by content-md5 header.
 
