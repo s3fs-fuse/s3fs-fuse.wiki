@@ -52,3 +52,7 @@ Thus s3fs displaies "d---------" and "---------" for those file(directory) permi
 There are several ways to solve.
 One is that you can give permission to files and directories by chmod command, or can set x-amz-meta-* headers for files by other tools.
 Alternatively, you can use umask, gid and uid option for s3fs.
+
+ * Q: Could not mount at booting on Ubuntu
+  * A: Please use the entry for s3fs in fstab is following format.  
+\<bucket name\>  \<mount point\>  fuse.s3fs  _netdev,<s3fs options...>  0  0
