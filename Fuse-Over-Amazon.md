@@ -84,6 +84,7 @@ s3fs will retry s3 transactions on certain error conditions. The default retry c
 
  * **prefix** (default="") (coming soon!)
   * a prefix to append to all s3 objects
+  * For now, you can specify via `s3fs mybucket:/path/prefix/`
 
  * **retries** (default="2")
   * number of times to retry a failed s3 transaction
