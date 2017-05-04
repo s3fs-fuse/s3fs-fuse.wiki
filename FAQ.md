@@ -1,61 +1,61 @@
 # Frequently Asked Questions
 ### At any time, let's continue to update.
 
-- Q:What do I need to know?
- - /usr/bin/s3fs
- - /var/log/messages
- - an entry in /etc/fstab (optional - ** requires fuse to be fully installed ** issue #115)
- - the file $HOME/.passwd-s3fs or /etc/passwd-s3fs (optional)
- - the folder specified by use_cache (optional) a local file cache automatically maintained by s3fs, enabled with "use_cache" option, e.g., -ouse_cache=/tmp
- - the file /etc/mime.types
+#### Q:What do I need to know?
+- /usr/bin/s3fs
+- /var/log/messages
+- an entry in /etc/fstab (optional - ** requires fuse to be fully installed ** issue #115)
+- the file $HOME/.passwd-s3fs or /etc/passwd-s3fs (optional)
+- the folder specified by use_cache (optional) a local file cache automatically maintained by s3fs, enabled with "use_cache" option, e.g., -ouse_cache=/tmp
+- the file /etc/mime.types
   * map of file extensions to Content-types
   * on Fedora /etc/mime.types comes from mailcap, so, you can either (a) create this file yourself or (b) do a yum install mailcap
- - stores files natively and transparently in amazon s3; you can access files with other tools, e.g., jets3t
+- stores files natively and transparently in amazon s3; you can access files with other tools, e.g., jets3t
 
-- Q:Why do I get "Input/output error"?
- - Does the bucket exist?
- - Are your credentials correct?
- - Is your local clock within 15 minutes of Amazon's? (RequestTimeTooSkewed)
+#### Q:Why do I get "Input/output error"?
+- Does the bucket exist?
+- Are your credentials correct?
+- Is your local clock within 15 minutes of Amazon's? (RequestTimeTooSkewed)
 
-- Q:How do I troubleshoot it?
- - tail -f /var/log/messages
- - Use the fuse -f switch, e.g., /usr/bin/s3fs -f my_bucket /mnt
+#### Q:How do I troubleshoot it?
+- tail -f /var/log/messages
+- Use the fuse -f switch, e.g., /usr/bin/s3fs -f my_bucket /mnt
 
-- Q:Its still not working!
- - Try updating your version of libcurl: I've used 7.16 and 7.17
+#### Q:Its still not working!
+- Try updating your version of libcurl: I've used 7.16 and 7.17
 
-- Q: when I mount a bucket only the current user can see it; other users cannot; how do I allow other users to see it?
- - A: use 'allow_other'
- - /usr/bin/s3fs -o allow_other mybucket /mnt
- - or from /etc/fstab: s3fs#mybucket /mnt fuse _netdev,allow_other 0 0
+#### Q: when I mount a bucket only the current user can see it; other users cannot; how do I allow other users to see it?
+- A: use 'allow_other'
+- /usr/bin/s3fs -o allow_other mybucket /mnt
+- or from /etc/fstab: s3fs#mybucket /mnt fuse _netdev,allow_other 0 0
 
-- Q: How does the local file cache work?
- - A: It is unbounded! if you want you can use a cron job (e.g., script in /etc/cron.daily) to periodically purge "~/.s3fs"... due to the reference nature of posix file systems a periodic purge will *not* interfere with the normal operation of s3fs local file cache...!
+#### Q: How does the local file cache work?
+- A: It is unbounded! if you want you can use a cron job (e.g., script in /etc/cron.daily) to periodically purge "~/.s3fs"... due to the reference nature of posix file systems a periodic purge will *not* interfere with the normal operation of s3fs local file cache...!
 
-- Q: s3fs uses x-amz-meta custom meta headers... will s3fs clobber any existing x-amz-meta custom header headers?
- - A: No!
+#### Q: s3fs uses x-amz-meta custom meta headers... will s3fs clobber any existing x-amz-meta custom header headers?
+- A: No!
 
-- Q: I have 'Check bucket failed' errors when trying to mount an S3-like storage, what now ?
- - A: try using the use_path_request_style option.
+#### Q: I have 'Check bucket failed' errors when trying to mount an S3-like storage, what now ?
+- A: try using the use_path_request_style option.
 
-- Q: Could not connect at booting
- - A: Try to add “_netdev” option to s3fs entry in fstab, it waits mounting until network up.
- - A: Start netfs service on your instance, it loads fuse module to system(by modprobe).
+#### Q: Could not connect at booting
+- A: Try to add “_netdev” option to s3fs entry in fstab, it waits mounting until network up.
+- A: Start netfs service on your instance, it loads fuse module to system(by modprobe).
 
-- Q: Could upload custom metadata?
- - A: You can use ahbe_conf option, and you specify ahbe_conf file for it. please see man page for s3fs.
+#### Q: Could upload custom metadata?
+- A: You can use ahbe_conf option, and you specify ahbe_conf file for it. please see man page for s3fs.
 
-- Q: No permission for directories and files
- - A: s3fs supports files and directories which are uploaded by other S3 tools(ex. s3cmd/s3 console).
+#### Q: No permission for directories and files
+- A: s3fs supports files and directories which are uploaded by other S3 tools(ex. s3cmd/s3 console).
 Those tools upload the object to S3 without x-amz-meta-*(mode,mtime,uid,gid) HTTP headers.
 s3fs uses these meta http headers for looking like filesystems, but s3fs can not know the meta data for file because there is no meta data.
 Thus s3fs displaies "d---------" and "---------" for those file(directory) permission.
 There are several ways to solve.
 One is that you can give permission to files and directories by chmod command, or can set x-amz-meta-* headers for files by other tools.
 Alternatively, you can use umask, gid and uid option for s3fs.
- - A: you can use complement_stat option. It gives the file/directory the permissions as appropriate as possible.
+- A: you can use complement_stat option. It gives the file/directory the permissions as appropriate as possible.
 
-- Q: Could not mount at booting on Ubuntu
- - A: Please use the entry for s3fs in fstab is following format.  
+#### Q: Could not mount at booting on Ubuntu
+- A: Please use the entry for s3fs in fstab is following format.  
 \<bucket name\>  \<mount point\>  fuse.s3fs  _netdev,<s3fs options...>  0  0
 
