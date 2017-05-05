@@ -1,17 +1,17 @@
 # FUSE-based file system backed by Amazon S3
 
-**Announcement:**
+### **Announcement:**  
 **s3fs-fuse is moved from [s3fs on googlecode](https://code.google.com/p/s3fs/) after v1.74.
 Please submit usage/support questions to the [Issues](https://github.com/s3fs-fuse/s3fs-fuse/issues) area instead of as a comment to this Wiki page. Thanks!**
 
 # What's New
 
- * [v1.79](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.79) fixed many bugs etc.
- * [v1.78](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.78) supported for SSE-C, and fixed some bugs.
- * [v1.77](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.77) fixed curl ssl problems etc.
- * [v1.76](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.76) fixed some bugs
- * [v1.75](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.75) fixed some bugs and for MacOSX build
- * [v1.74](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.74) initial version in Github, same as in [googlecodes v1.74](http://s3fs.googlecode.com/files/s3fs-1.74.tar.gz)
+- [v1.79](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.79) fixed many bugs etc.
+- [v1.78](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.78) supported for SSE-C, and fixed some bugs.
+- [v1.77](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.77) fixed curl ssl problems etc.
+- [v1.76](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.76) fixed some bugs
+- [v1.75](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.75) fixed some bugs and for MacOSX build
+- [v1.74](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.74) initial version in Github, same as in [googlecodes v1.74](http://s3fs.googlecode.com/files/s3fs-1.74.tar.gz)
 
 Older version is in [GoogleCodes](https://code.google.com/p/s3fs/), please refer to it for the version before v1.74.
 
@@ -21,41 +21,38 @@ s3fs is a [FUSE](http://fuse.sourceforge.net) filesystem that allows you to moun
 
 s3fs is stable and is being used in number of production environments, e.g., rsync backup to s3.
 
-**Important Note:** Your kernel **must** support FUSE, kernels earlier than 2.6.18-164 may not have FUSE support (see issue #140).  Virtual Private Servers (VPS) may not have FUSE support compiled into their kernels.
+### **Important Note:**  
+Your kernel **must** support FUSE, kernels earlier than 2.6.18-164 may not have FUSE support (see issue #140).  Virtual Private Servers (VPS) may not have FUSE support compiled into their kernels.
 
-To use it:
-
- 1. Get an Amazon S3 account! http://aws.amazon.com/s3/
- 2. Download, compile and install, (see [Installation Notes](Installation Notes))
- 3. Specify your Security Credentials (Access Key ID & Secret Access Key) by one of the following methods:
-   * using the passwd_file command line option
-   * setting the AWSACCESSKEYID and AWSSECRETACCESSKEY environment variables
-   * using a .passwd-s3fs file in your home directory
-   * using the system-wide /etc/passwd-s3fs file
- 4. do this:
-
-  ```
-  /usr/bin/s3fs mybucket /mnt
-  ```
-
+### **To use it:**  
+1. Get an Amazon S3 account! http://aws.amazon.com/s3/
+2. Download, compile and install, (see [Installation Notes](Installation Notes))
+3. Specify your Security Credentials (Access Key ID & Secret Access Key) by one of the following methods:
+ - using the passwd_file command line option
+ - setting the AWSACCESSKEYID and AWSSECRETACCESSKEY environment variables
+ - using a .passwd-s3fs file in your home directory
+ - using the system-wide /etc/passwd-s3fs file
+4. do this:
+```
+/usr/bin/s3fs mybucket /mnt
+```
 
 That's it! the contents of your amazon bucket "mybucket" should now be accessible read/write in /mnt.
 
 The s3fs password file has this format (use this format if you have only one set of credentials):
-
 ```
 accessKeyId:secretAccessKey
 ```
 
-If have more than one set of credentials, then you can have default credentials as specified above, but this syntax will be recognized as well: 
-
+If have more than one set of credentials, then you can have default credentials as specified above, but this syntax will be recognized as well:
 ```
 bucketName:accessKeyId:secretAccessKey
 ```
 
 If you want to use IAM account, you can get AccessKey/secretAccessKey pair on AWS S3 console.
-
-**Note: The credentials files may not have lax permissions as this creates a security hole.** ~/.passwd-s3fs may not have others/group permissions and /etc/passwd-s3fs may not have others permissions. Set permissions on these files accordingly:
+##### **Note:**  
+**The credentials files may not have lax permissions as this creates a security hole.**
+~/.passwd-s3fs may not have others/group permissions and /etc/passwd-s3fs may not have others permissions. Set permissions on these files accordingly:
 ```
 % chmod 600 ~/.passwd-s3fs
 % sudo chmod 640 /etc/passwd-s3fs
@@ -76,119 +73,130 @@ s3fs will retry s3 transactions on certain error conditions. The default retry c
 
 # Options
 
- * **default_acl** (default="private")
-  * the default canned acl to apply to all written s3 objects, e.g., "public-read"
-   * see http://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl for the full list of canned acls
-  * any created files will have this canned acl
-  * any updated files will also have this canned acl applied!
+#### **default_acl** (default="private")
+- the default canned acl to apply to all written s3 objects, e.g., "public-read"
+ - see http://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl for the full list of canned acls
+- any created files will have this canned acl
+- any updated files will also have this canned acl applied!
 
- * **prefix** (default="") (coming soon!)
-  * a prefix to append to all s3 objects
-  * For now, you can specify via `s3fs mybucket:/path/prefix/`
+#### **prefix** (default="") (coming soon!)
+- a prefix to append to all s3 objects
+- For now, you can specify via `s3fs mybucket:/path/prefix/`
 
- * **retries** (default="2")
-  * number of times to retry a failed s3 transaction
+#### **retries** (default="2")
+- number of times to retry a failed s3 transaction
 
- * **use_cache** (default="" which means disabled)
-  * local folder to use for local file cache
+#### **use_cache** (default="" which means disabled)
+- local folder to use for local file cache
 
- * **use_rrs** (default="" which means diabled)
-  * use Amazon's Reduced Redundancy Storage
+#### **use_rrs** (default="" which means diabled)
+- use Amazon's Reduced Redundancy Storage
 
- * **use_sse** (default is disable)
-  * not specify use_sse option  
+#### **use_sse** (default is disable)
+- not specify use_sse option  
 default is SSE-DISABLE
-  * "use_sse" or "use_sse=1"(old type parameter)  
+- "use_sse" or "use_sse=1"(old type parameter)  
 uses Amazon S3-managed encryption keys
-  * "use_sse=custom:'filepath'" or "use_sse='filepath'"(old type parameter)  
+- "use_sse=custom:'filepath'" or "use_sse='filepath'"(old type parameter)  
 uses customer-provided encryption keys.  
 The custom key file must be 600 permission.  
 The file can have some lines, each line is one SSE-C key.  
 The first line in file is used as Customer-Provided Encryption Keys for uploading and changing headers etc.  
 If there are some keys after first line, those are used downloading object which are encrypted by not first key.  
 So that, you can keep all SSE-C keys in file, that is SSE-C key history.  
-  * "use_sse=custom"  
+- "use_sse=custom"  
 If you specify "custom"("c") without file path, you need to set custom key by load_sse_c option or AWSSSECKEYS environment.  
 (AWSSSECKEYS environment has some SSE-C keys with ":" separator.)  
 This option is used to decide the SSE type.  
 So that if you do not want to encrypt a object object at uploading, but you need to decrypt encrypted object at downloaing, you can use load_sse_c option instead of this option.  
-  * "use_sse=kmsid" or "use_sse=kmsid:'kms id'"  
+- "use_sse=kmsid" or "use_sse=kmsid:'kms id'"  
 uses the master key which you manage in AWS KMS.  
 You can use "k" for short "kmsid".  
 If you san specify SSE-KMS type with your 'kms id' in AWS KMS, you can set it after "kmsid:"(or "k:").  
 If you specify only "kmsid"("k"), you need to set AWSSSEKMSID environment which value is 'kms id'.  
-  * notice  
+- **notice**  
 You must be careful about that you can not use the KMS id which is not same EC2 region.
 
- * **load_sse_c** - specify SSE-C keys
-  * Specify the custom-provided encription keys file path for decrypting at duwnloading.  
+#### **load_sse_c** - specify SSE-C keys
+- Specify the custom-provided encription keys file path for decrypting at duwnloading.  
 If you use the custom-provided encription key at uploading, you specify with "use_sse=custom".  
 The file has many lines, one line means one custom key.  
 So that you can keep all SSE-C keys in file, that is SSE-C key history.  
 AWSSSECKEYS environment is as same as this file contents.
 
- * **passwd_file** (default="")
-  * specify the path to the password file, over-rides looking for the password in in $HOME/.passwd-s3fs and /etc/passwd-s3fs
+#### **passwd_file** (default="")
+- specify the path to the password file, over-rides looking for the password in in $HOME/.passwd-s3fs and /etc/passwd-s3fs
 
- * **ahbe_conf** (default="" which means disabled)
-  * This option specifies the configuration file path which file is the additional HTTP header by file(object) extension.
+#### **ahbe_conf** (default="" which means disabled)
+- This option specifies the configuration file path which file is the additional HTTP header by file(object) extension.
 
- * **public_bucket** (default="" which means disabled)
-  * anonymously mount a public bucket when set to 1, ignores the $HOME/.passwd-s3fs and /etc/passwd-s3fs files
+#### **public_bucket** (default="" which means disabled)
+- anonymously mount a public bucket when set to 1, ignores the $HOME/.passwd-s3fs and /etc/passwd-s3fs files
 
- * **connect_timeout** (default="10" seconds)
-  * time to wait for connection before giving up
+#### **connect_timeout** (default="10" seconds)
+- time to wait for connection before giving up
 
- * **readwrite_timeout** (default="30" seconds)
-  * time to wait between read/write activity before giving up
+#### **readwrite_timeout** (default="30" seconds)
+- time to wait between read/write activity before giving up
 
- * **max_stat_cache_size** (default="10000" entries (about 4MB))
-  * maximum number of entries in the stat cache
+#### **max_stat_cache_size** (default="10000" entries (about 4MB))
+- maximum number of entries in the stat cache
 
- * **url** (default="http://s3.amazonaws.com")
-  * sets the url to use to access amazon s3, e.g., if you want to use https then set url=https://s3.amazonaws.com
+#### **url** (default="http://s3.amazonaws.com")
+- sets the url to use to access amazon s3, e.g., if you want to use https then set url=https://s3.amazonaws.com
 
- * **stat_cache_expire** (default is no expire)
-  * specify expire time(seconds) for entries in the stat cache.
+#### **stat_cache_expire** (default is no expire)
+- specify expire time(seconds) for entries in the stat cache.
 
- * **enable_noobj_cache** (default is disable)
-  * enable cache entries for the object which does not exist.
+#### **enable_noobj_cache** (default is disable)
+- enable cache entries for the object which does not exist.
 
- * **nodnscache**
-  * s3fs is always using dns cache, this option make dns cache disable.
+#### **nodnscache**
+- s3fs is always using dns cache, this option make dns cache disable.
 
- * **nomultipart**
-  * disable multipart uploads.
+#### **nomultipart**
+- disable multipart uploads.
 
- * **multireq_max** (default="500")
-  * maximum number of parallel request for listing objects.
+#### **multireq_max** (default="500")
+- maximum number of parallel request for listing objects.
 
- * **parallel_count** (default="5")
-  * number of parallel request for downloading/uploading large objects. s3fs uploads large object(over 20MB) by multipart post request, and sends parallel requests. This option limits parallel request count which s3fs requests at once.
+#### **parallel_count** (default="5")
+- number of parallel request for downloading/uploading large objects. s3fs uploads large object(over 20MB) by multipart post request, and sends parallel requests. This option limits parallel request count which s3fs requests at once.
 
- * **enable_content_md5** (default is disable)
-  * verifying  uploaded  data  without  multipart by content-md5 header.
+#### **enable_content_md5** (default is disable)
+- verifying  uploaded  data  without  multipart by content-md5 header.
 
- * **noxmlns**
-  * disable  registing  xml name space for response of ListBucketResult and ListVersionsResult etc. Default name space is looked up from "http://s3.amazonaws.com/doc/2006-03-01".
+#### **noxmlns**
+- disable  registing  xml name space for response of ListBucketResult and ListVersionsResult etc. Default name space is looked up from "http://s3.amazonaws.com/doc/2006-03-01".
 
- * **iam_role** ( default is no role )
-  * set the IAM Role that will supply the credentials from the instance meta-data. specify only IAM role name.
+#### **iam_role** ( default is no role )
+- set the IAM Role that will supply the credentials from the instance meta-data. specify only IAM role name.
 
- * **nocopyapi**
-  * for  a  distributed object storage which is compatibility S3 API without PUT(copy api).  If you set this option, s3fs do not  use PUT  with  "x-amz-copy-source"(copy  api).
+#### **nocopyapi**
+- for  a  distributed object storage which is compatibility S3 API without PUT(copy api).  If you set this option, s3fs do not  use PUT  with  "x-amz-copy-source"(copy  api).
 
- * **norenameapi**
-  * for a distributed object storage which is compatibility  S3  API without  PUT(copy  api).   This  option is a subset of nocopyapi option.
+#### **norenameapi**
+- for a distributed object storage which is compatibility  S3  API without  PUT(copy  api).   This  option is a subset of nocopyapi option.
 
- * **use_path_request_style**
-  * Enable compatibility with  S3-like APIs which do not  support  the virtual-host  request  style,  by  using  the older path request style.
+#### **use_path_request_style**
+- Enable compatibility with  S3-like APIs which do not  support  the virtual-host  request  style,  by  using  the older path request style.
 
- * **dbglevel** ( default="crit" )
-  * Set the debug message level. set value as crit(critical), err(error), warn(warning), info(information), dbg(debug) to debug level. default debug level is critical. If s3fs run with "-d" option, the debug level is set information. When s3fs catch the signal SIGUSR2, the debug level is bumpup.
+#### **cipher_suites**
+- Customize the list of TLS cipher suites  
+Expects a colon separated list of cipher suite names.  
+A list of available cipher suites, depending on your TLS engine, can be found on the CURL library documentation:  
+https://curl.haxx.se/docs/ssl-ciphers.html
 
- * **curldbg**
-  * Put the debug message from libcurl when this option is specified.
+#### **complement_stat**
+- complement lack of file/directory mode  
+s3fs complements lack of information about file/directory mode if a file or a directory object does not have x-amz-meta-mode header.  
+As default, s3fs does not complements stat information for a object, then the object will not be able to be allowed to list/modify.
+
+#### **dbglevel** ( default="crit" )
+- Set the debug message level. set value as crit(critical), err(error), warn(warning), info(information), dbg(debug) to debug level. default debug level is critical. If s3fs run with "-d" option, the debug level is set information. When s3fs catch the signal SIGUSR2, the debug level is bumpup.
+
+#### **curldbg**
+- Put the debug message from libcurl when this option is specified.
 
 # Details
 
@@ -210,7 +218,7 @@ Due to S3's "eventual consistency" limitations file creation can and will occasi
 Even after a successful create subsequent reads can fail for an indeterminate time, even after one or more successful reads.
 Create and read enough files and you will eventually encounter this failure.
 This is not a flaw in s3fs and it is not something a FUSE wrapper like s3fs can work around.
-The retries option does not address this issue. Your application must either tolerate or compensate for these failures, for example by retrying creates or reads. For more details, 
+The retries option does not address this issue. Your application must either tolerate or compensate for these failures, for example by retrying creates or reads. For more details,
 see [Eventual Consistency](http://code.google.com/p/s3fs/wiki/EventualConsistency)
 ## libcurl version
 s3fs runs with libcurl, then if you use libcurl with libnss, s3fs requires libcurl after version 7.21.5.
@@ -224,27 +232,27 @@ Older changes list is in [GoogleCodes](https://code.google.com/p/s3fs/source/lis
 # [FAQ](https://github.com/s3fs-fuse/s3fs-fuse/wiki/FAQ)
 
 # Limitations
- * server side copies are not possible - due to how FUSE orchestrates the low level instructions, the file must first be downloaded to the client and then uploaded to the new location
+- server side copies are not possible - due to how FUSE orchestrates the low level instructions, the file must first be downloaded to the client and then uploaded to the new location
 
 # ToDo
 
- * permissions: using -o allow_other, even though files are owned by root 0755, another use can make changes
-  * use default_permissions option?!?
- * better error logging for troubleshooting.
-  * need to parse response on, say, 403 and 404 errors, etc... and log 'em!
+- permissions: using -o allow_other, even though files are owned by root 0755, another use can make changes
+ - use default_permissions option?!?
+- better error logging for troubleshooting.
+ - need to parse response on, say, 403 and 404 errors, etc... and log 'em!
 
 # See Also
 
 Here is a list of other Amazon S3 filesystems:
 
- * ElasticDrive
- * PersistentFS
- * https://fedorahosted.org/s3fs/
- * http://code.google.com/p/s3fs-fuse/
- * http://s3backer.googlecode.com
- * http://code.google.com/p/s3ql
- * https://github.com/danilop/yas3fs
+- ElasticDrive
+- PersistentFS
+- https://fedorahosted.org/s3fs/
+- http://code.google.com/p/s3fs-fuse/
+- http://s3backer.googlecode.com
+- http://code.google.com/p/s3ql
+- https://github.com/danilop/yas3fs
 
 Other tools that combine with s3fs in useful ways:
 
- * [S3Proxy](https://github.com/andrewgaul/s3proxy) - allows applications using the S3 API to access other object stores, e.g., EMC Atmos, Microsoft Azure, OpenStack Swift
+- [S3Proxy](https://github.com/andrewgaul/s3proxy) - allows applications using the S3 API to access other object stores, e.g., EMC Atmos, Microsoft Azure, OpenStack Swift
