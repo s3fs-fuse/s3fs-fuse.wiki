@@ -74,10 +74,9 @@ s3fs will retry s3 transactions on certain error conditions. The default retry c
 # Options
 
 #### **default_acl** (default="private")
-- the default canned acl to apply to all written s3 objects, e.g., "public-read"
- - see http://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl for the full list of canned acls
-- any created files will have this canned acl
-- any updated files will also have this canned acl applied!
+- the default canned acl to apply to all written s3 objects, e.g., "private", "public-read".  
+empty string means do not send header.
+- see http://aws.amazon.com/documentation/s3/ for the full list of canned acls.
 
 #### **prefix** (default="") (coming soon!)
 - a prefix to append to all s3 objects
