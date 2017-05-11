@@ -141,8 +141,8 @@ AWSSSECKEYS environment is as same as this file contents.
 #### **max_stat_cache_size** (default="10000" entries (about 4MB))
 - maximum number of entries in the stat cache
 
-#### **url** (default="http://s3.amazonaws.com")
-- sets the url to use to access amazon s3, e.g., if you want to use https then set url=https://s3.amazonaws.com
+#### **url** (default="https://s3.amazonaws.com")
+- sets the url to use to access amazon s3, e.g., if you want to use HTTP then set url=http://s3.amazonaws.com
 
 #### **stat_cache_expire** (default is no expire)
 - specify expire time(seconds) for entries in the stat cache.
