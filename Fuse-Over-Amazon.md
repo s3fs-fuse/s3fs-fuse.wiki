@@ -142,7 +142,10 @@ AWSSSECKEYS environment is as same as this file contents.
 - maximum number of entries in the stat cache
 
 #### **url** (default="https://s3.amazonaws.com")
-- sets the url to use to access amazon s3, e.g., if you want to use HTTP then set url=http://s3.amazonaws.com
+- sets the url to use to access Amazon S3. If you want to use HTTP, then you can set "url=http://s3.amazonaws.com".  
+If you start s3fs without specifying the url option, s3fs will check the bucket using https://s3.amazonaws.com.  
+And when bucket check fails, s3fs retries the bucket check using http://s3.amazonaws.com.  
+This is the function left behind for backward compatibility. If you do not use https, please specify the URL with the url option.
 
 #### **stat_cache_expire** (default is no expire)
 - specify expire time(seconds) for entries in the stat cache.
