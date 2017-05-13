@@ -130,7 +130,8 @@ AWSSSECKEYS environment is as same as this file contents.
 - This option specifies the configuration file path which file is the additional HTTP header by file(object) extension.
 
 #### **public_bucket** (default="" which means disabled)
-- anonymously mount a public bucket when set to 1, ignores the $HOME/.passwd-s3fs and /etc/passwd-s3fs files
+- anonymously mount a public bucket when set to 1, ignores the $HOME/.passwd-s3fs and /etc/passwd-s3fs files.  
+S3 does not allow copy object api for anonymous users, then s3fs sets nocopyapi option automatically when public_bucket=1 option is specified.
 
 #### **connect_timeout** (default="10" seconds)
 - time to wait for connection before giving up
