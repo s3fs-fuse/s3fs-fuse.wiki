@@ -59,3 +59,11 @@ Alternatively, you can use umask, gid and uid option for s3fs.
 - A: Please use the entry for s3fs in fstab is following format.  
 \<bucket name\>  \<mount point\>  fuse.s3fs  _netdev,<s3fs options...>  0  0
 
+#### Q: HTTPS connecting failed if bucket name includes dod(.)
+- A: After s3fs version 1.82, s3fs connect S3 server with HTTPS(https://s3.amazonaws.com).  
+s3fs uses your bucket name and tries to connect to "**https://<your bucket name>.s3.amazonaws.com**" by default.  
+If your bucket name includes dod(_e.g. "xxx.yyy"_), the destination host name(FQDN) will eventually be "**xxx.yyy.s3.amazonaws.com**".  
+Because the SSL certificate subject name of the S3 API is wildcard "**\*.s3.amazonaws.com**", and it supports only **single-level labels**, then you catch an error when connecting S3 server.  
+_error message from curl example: "SSL: certificate subject name (*.s3.amazonaws.com) does not match target host name 'xxx.yyy.s3.amazonaws.com'"_  
+In this case you can specify **use_path_request_style** option, and if your bucket's region is not us-east-1 region, you need to specify **endpoint**(_e.g. endpoint=us-west-2_) option, too.
+
