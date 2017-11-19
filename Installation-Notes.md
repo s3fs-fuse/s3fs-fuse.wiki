@@ -84,10 +84,10 @@ Please make sure you understand what this script is doing before using to make s
 
 ```bash
 #Run as root...
-yum install epel
-yum install -y automake fuse fuse-devel gcc-c++ git jsoncpp-devel libcurl-devel libxml2-devel make openssl-devel
+yum install -y epel
+yum install -y automake fuse fuse-devel gcc-c++ git jsoncpp-devel libcurl-devel libxml2-devel make openssl-devel # See (*2) 
 
-#Can't use yum for fuse need a different version than is available
+#Can't use yum for fuse need a different version than is available (CentOS 5)
 
 wget http://sourceforge.net/projects/fuse/files/fuse-2.X/2.8.5/fuse-2.8.5.tar.gz/download
 
