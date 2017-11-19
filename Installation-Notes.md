@@ -84,7 +84,8 @@ Please make sure you understand what this script is doing before using to make s
 
 ```bash
 #Run as root...
-yum install -y gcc libstdc++-devel gcc-c++ curl-devel libxml2-devel openssl-devel mailcap jsoncpp-devel # See (*2)
+yum install epel
+yum install -y automake fuse fuse-devel gcc-c++ git jsoncpp-devel libcurl-devel libxml2-devel make openssl-devel
 
 #Can't use yum for fuse need a different version than is available
 
