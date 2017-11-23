@@ -6,6 +6,9 @@ Please submit usage/support questions to the [Issues](https://github.com/s3fs-fu
 
 # What's New
 
+- [v1.82](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.82) not fallback to http.
+- [v1.81](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.81) fixed many bugs etc.
+- [v1.80](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.80) fixed many bugs etc.
 - [v1.79](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.79) fixed many bugs etc.
 - [v1.78](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.78) supported for SSE-C, and fixed some bugs.
 - [v1.77](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.77) fixed curl ssl problems etc.
@@ -170,8 +173,14 @@ If you do not use https, please specify the URL with the url option.
 #### **noxmlns**
 - disable  registing  xml name space for response of ListBucketResult and ListVersionsResult etc. Default name space is looked up from "http://s3.amazonaws.com/doc/2006-03-01".
 
+#### **ecs** ( default is disable )
+This option instructs s3fs to query the ECS container credential metadata address instead of the instance metadata address.
+
 #### **iam_role** ( default is no role )
 - set the IAM Role that will supply the credentials from the instance meta-data. specify only IAM role name.
+
+#### **ibm_iam_auth** ( default is not using IBM IAM authentication )
+This option instructs s3fs to use IBM IAM authentication. In this mode, the AWSAccessKey and AWSSecretKey will be used as IBM's Service-Instance-ID and APIKey, respectively.
 
 #### **nocopyapi**
 - for  a  distributed object storage which is compatibility S3 API without PUT(copy api).  If you set this option, s3fs do not  use PUT  with  "x-amz-copy-source"(copy  api).
