@@ -70,3 +70,13 @@ In this case you can specify **use_path_request_style** option, and if your buck
 #### Q: How and where do I get my S3 Access key?
 - A: You can see following [Managing Access Keys for IAM Users](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) document in AWS. For distributed storage other than AWS S3, refer to each document.
 
+#### Q: Could not access files/directories by Permission denied
+- A: About troubles which receive Permission denied if you access the files and directories under the mount point mounted by s3fs.  
+Although there are several causes, this error is displayed because the file/directory does not have read/write/execute permission.  
+s3fs expects that permissions are set for each object on S3.  
+This permission is set on the object's header as x-amz-meta-mode, x-amz-meta-mtime, x-amz-meta-uid, x-amz-meta-gid.  
+In the case where the objects below the bucket to be mounted are created by s3fs, these permissions are set on the object and no error occurs.  
+However, objects created with the AWS console, s3cmd or other tools are not set with these permissions.  
+Therefore, when you access such an object, it becomes permission denied.  
+To solve permission denied error, you can use umask/uid/gid/mp_umask and give appropriate permissions and mount the bucket.  
+After updating the file / directory with s3fs, since the permission is set for the object, it will not receive an error for that object even if you do not use these options after that.
