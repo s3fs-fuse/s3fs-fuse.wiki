@@ -67,3 +67,6 @@ Because the SSL certificate subject name of the S3 API is wildcard "**\*.s3.amaz
 _error message from curl example: "SSL: certificate subject name (*.s3.amazonaws.com) does not match target host name 'xxx.yyy.s3.amazonaws.com'"_  
 In this case you can specify **use_path_request_style** option, and if your bucket's region is not us-east-1 region, you need to specify **endpoint**(_e.g. endpoint=us-west-2_) option, too.
 
+#### Q: How and where do I get my S3 Access key?
+- A: You can see following [Managing Access Keys for IAM Users](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) document in AWS. For distributed storage other than AWS S3, refer to each document.
+
