@@ -29,7 +29,7 @@ Your kernel **must** support FUSE, kernels earlier than 2.6.18-164 may not have 
 
 ### **To use it:**  
 1. Get an Amazon S3 account! http://aws.amazon.com/s3/
-2. Download, compile and install, (see [Installation Notes](Installation Notes))
+2. Download, compile and install, (see [Installation Notes](https://github.com/s3fs-fuse/s3fs-fuse#user-content-installation))
 3. Specify your Security Credentials (Access Key ID & Secret Access Key) by one of the following methods:
  - using the passwd_file command line option
  - setting the AWSACCESSKEYID and AWSSECRETACCESSKEY environment variables
