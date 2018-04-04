@@ -1,1 +1,0 @@
-Hi there, we now working on backup the big files (usually 200G to 400G), how to configure the options to make the S3FS have best performance ? currently the connection bandwidth is enough to get the best transport performance? the main scenario is to transfer the big files .
