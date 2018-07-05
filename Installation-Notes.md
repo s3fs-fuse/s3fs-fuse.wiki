@@ -106,6 +106,43 @@ tar zxvf s3fs-1.74.tar.gz
 
 (cd s3fs-1.74/ && autoreconf --install && export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig && ./configure --prefix=/usr && make && make install)
 ```
+
+## SUSE and openSUSE
+
+### Installing experimental packages
+
+If the official package is old and you want a more recent version (not officially supported!), then check experimental versions at [https://software.opensuse.org/package/s3fs](https://software.opensuse.org/package/s3fs), and then choose one of three alternatives:
+
+1. Use the ```1 Click Install``` button (easiest option, but only works when using GUI).
+2. Download the RPM package from website above (```Download button```) and install it with ```sudo rpm -i```
+3. Install the filesystem repository for any of the supported OS at [https://download.opensuse.org/repositories/filesystems/](https://download.opensuse.org/repositories/filesystems/):
+   Browse inside the folder for your OS, right click on the ```filesystems.repo``` file, and use it with ```zypper ar```. For example for openSUSE 42.3:
+   ```ShellSession
+   zypper ar https://download.opensuse.org/repositories/filesystems/openSUSE_Leap_42.3/filesystems.repo
+   ```
+
+   Then install the package normally:
+   ```ShellSession
+   sudo zypper in s3fs
+   ```
+
+### Compiling sources
+
+Tested on openSUSE Leap 42.3 and Leap 15.0. Should work as well on any SUSE >= 12 or any openSUSE >= 42.1
+
+Install prerequisites, clone source, configure, make and install:
+
+```ShellSession
+sudo zypper in -y automake curl-devel fuse-devel gcc-c++ libxml2-devel make openssl-devel
+git clone https://github.com/s3fs-fuse/s3fs-fuse
+cd s3fs-fuse/
+./autogen.sh
+./configure --prefix=/usr/local --with-openssl # See (*1)
+make
+sudo make install
+````
+This will install the executable at ```/usr/local/bin/s3fs```, and the man page at ```/usr/local/share/man/man1/s3fs.1```
+
 # Explanatory note
 ### Common for building(*1, *2)
 Latest master branch supports three libraries about SSL, those are OpenSSL, NSS and GnuTLS(gcrypt and nettle).
