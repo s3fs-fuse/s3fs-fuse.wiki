@@ -6,6 +6,8 @@ Please submit usage/support questions to the [Issues](https://github.com/s3fs-fu
 
 # What's New
 
+- [v1.84](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.84) fixed many bugs etc.
+- [v1.83](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.83) fixed many bugs etc.
 - [v1.82](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.82) not fallback to http.
 - [v1.81](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.81) fixed many bugs etc.
 - [v1.80](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.80) fixed many bugs etc.
@@ -85,7 +87,7 @@ empty string means do not send header.
 - a prefix to append to all s3 objects
 - For now, you can specify via `s3fs mybucket:/path/prefix/`
 
-#### **retries** (default="2")
+#### **retries** (default="5")
 - number of times to retry a failed s3 transaction
 
 #### **use_cache** (default="" which means disabled)
@@ -142,7 +144,10 @@ S3 does not allow copy object api for anonymous users, then s3fs sets nocopyapi 
 #### **readwrite_timeout** (default="30" seconds)
 - time to wait between read/write activity before giving up
 
-#### **max_stat_cache_size** (default="10000" entries (about 4MB))
+#### **list_object_max_keys** (default="1000")
+- specify the maximum number of keys returned by S3 list object API. The default is 1000. you can set this value to 1000 or more.
+
+#### **max_stat_cache_size** (default="100,000" entries (about 40MB))
 - maximum number of entries in the stat cache
 
 #### **url** (default="https://s3.amazonaws.com")
@@ -214,6 +219,10 @@ However, if there is a directory object other than "dir/" in the bucket, specify
 s3fs may not be able to recognize the object correctly if an object created by s3fs exists in the bucket.  
 Please use it when the directory in the bucket is only "dir/" object.
 
+#### **createbucket**
+- create new bucket at starting to run s3fs  
+Attempts to create a new bucket immediately after starting s3fs. If new creation is impossible, s3fs ends with error. If you can create a bucket, mount the created bucket and start s3fs normally.
+
 #### **dbglevel** ( default="crit" )
 - Set the debug message level. set value as crit(critical), err(error), warn(warning), info(information), dbg(debug) to debug level. default debug level is critical. If s3fs run with "-d" option, the debug level is set information. When s3fs catch the signal SIGUSR2, the debug level is bumpup.
 
@@ -278,3 +287,4 @@ Here is a list of other Amazon S3 filesystems:
 Other tools that combine with s3fs in useful ways:
 
 - [S3Proxy](https://github.com/andrewgaul/s3proxy) - allows applications using the S3 API to access other object stores, e.g., EMC Atmos, Microsoft Azure, OpenStack Swift
+
