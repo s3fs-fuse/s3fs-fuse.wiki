@@ -133,7 +133,7 @@ Tested on openSUSE Leap 42.3 and Leap 15.0. Should work as well on any SUSE >= 1
 Install prerequisites, clone source, configure, make and install:
 
 ```ShellSession
-sudo zypper in -y automake curl-devel fuse-devel gcc-c++ libxml2-devel make openssl-devel
+sudo zypper in -y automake curl-devel fuse fuse-devel gcc-c++ libxml2-devel make openssl-devel
 git clone https://github.com/s3fs-fuse/s3fs-fuse
 cd s3fs-fuse/
 ./autogen.sh
