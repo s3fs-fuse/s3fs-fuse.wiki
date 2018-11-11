@@ -134,6 +134,10 @@ AWSSSECKEYS environment is as same as this file contents.
 #### **ahbe_conf** (default="" which means disabled)
 - This option specifies the configuration file path which file is the additional HTTP header by file(object) extension.
 
+#### **profile** (default="default")
+- Choose a profile from ${HOME}/.aws/credentials to authenticate against S3.  
+Note that this format matches the AWS CLI format and differs from the s3fs passwd format.
+
 #### **public_bucket** (default="" which means disabled)
 - anonymously mount a public bucket when set to 1, ignores the $HOME/.passwd-s3fs and /etc/passwd-s3fs files.  
 S3 does not allow copy object api for anonymous users, then s3fs sets nocopyapi option automatically when public_bucket=1 option is specified.
