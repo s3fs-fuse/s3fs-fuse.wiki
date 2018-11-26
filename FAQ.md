@@ -80,3 +80,9 @@ However, objects created with the AWS console, s3cmd or other tools are not set 
 Therefore, when you access such an object, it becomes permission denied.  
 To solve permission denied error, you can use umask/uid/gid/mp_umask and give appropriate permissions and mount the bucket.  
 After updating the file / directory with s3fs, since the permission is set for the object, it will not receive an error for that object even if you do not use these options after that.
+
+#### Q: Why does my CPU spike at certain times of the day?
+- A: `updatedb` (and `located`) scans your mount points at certain times of the day.  If you have lots of files to index, this will take a lot of CPU.  Solution: Add your mount point to PRUNEPATHS in `/etc/updatedb.conf` so updatedb does not include this when it scans
+
+#### Q: Why does my AWS S3 bill cost a lot more than the storage fee?
+- A: ListBucket and HeadObject API calls were being made `updatedb` (and `located`).  Solution: Add your mount point to PRUNEPATHS in `/etc/updatedb.conf` so updatedb does not include this when it scans
