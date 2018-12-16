@@ -49,7 +49,7 @@
 - A: s3fs supports files and directories which are uploaded by other S3 tools(ex. s3cmd/s3 console).
 Those tools upload the object to S3 without x-amz-meta-*(mode,mtime,uid,gid) HTTP headers.
 s3fs uses these meta http headers for looking like filesystems, but s3fs can not know the meta data for file because there is no meta data.
-Thus s3fs displaies "d---------" and "---------" for those file(directory) permission.
+Thus s3fs displays "d---------" and "---------" for those file(directory) permission.
 There are several ways to solve.
 One is that you can give permission to files and directories by chmod command, or can set x-amz-meta-* headers for files by other tools.
 Alternatively, you can use umask, gid and uid option for s3fs.
