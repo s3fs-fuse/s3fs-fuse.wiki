@@ -93,7 +93,7 @@ empty string means do not send header.
 #### **use_cache** (default="" which means disabled)
 - local folder to use for local file cache
 
-#### **use_rrs** (default="" which means diabled)
+#### **use_rrs** (default="" which means disabled)
 - use Amazon's Reduced Redundancy Storage
 
 #### **use_sse** (default is disable)
@@ -112,18 +112,18 @@ So that, you can keep all SSE-C keys in file, that is SSE-C key history.
 If you specify "custom"("c") without file path, you need to set custom key by load_sse_c option or AWSSSECKEYS environment.  
 (AWSSSECKEYS environment has some SSE-C keys with ":" separator.)  
 This option is used to decide the SSE type.  
-So that if you do not want to encrypt a object object at uploading, but you need to decrypt encrypted object at downloaing, you can use load_sse_c option instead of this option.  
+So that if you do not want to encrypt a object object at uploading, but you need to decrypt encrypted object at downloading, you can use load_sse_c option instead of this option.  
 - "use_sse=kmsid" or "use_sse=kmsid:'kms id'"  
 uses the master key which you manage in AWS KMS.  
 You can use "k" for short "kmsid".  
-If you san specify SSE-KMS type with your 'kms id' in AWS KMS, you can set it after "kmsid:"(or "k:").  
+If you can specify SSE-KMS type with your 'kms id' in AWS KMS, you can set it after "kmsid:"(or "k:").  
 If you specify only "kmsid"("k"), you need to set AWSSSEKMSID environment which value is 'kms id'.  
 - **notice**  
 You must be careful about that you can not use the KMS id which is not same EC2 region.
 
 #### **load_sse_c** - specify SSE-C keys
-- Specify the custom-provided encription keys file path for decrypting at downloading.  
-If you use the custom-provided encription key at uploading, you specify with "use_sse=custom".  
+- Specify the custom-provided encryption keys file path for decrypting at downloading.  
+If you use the custom-provided encryption key at uploading, you specify with "use_sse=custom".  
 The file has many lines, one line means one custom key.  
 So that you can keep all SSE-C keys in file, that is SSE-C key history.  
 AWSSSECKEYS environment is as same as this file contents.
@@ -180,7 +180,7 @@ If you do not use https, please specify the URL with the url option.
 - verifying  uploaded  data  without  multipart by content-md5 header.
 
 #### **noxmlns**
-- disable  registing  xml name space for response of ListBucketResult and ListVersionsResult etc. Default name space is looked up from "http://s3.amazonaws.com/doc/2006-03-01".
+- disable  registering  xml name space for response of ListBucketResult and ListVersionsResult etc. Default name space is looked up from "http://s3.amazonaws.com/doc/2006-03-01".
 
 #### **ecs** ( default is disable )
 This option instructs s3fs to query the ECS container credential metadata address instead of the instance metadata address.
@@ -229,7 +229,7 @@ Attempts to create a new bucket immediately after starting s3fs. If new creation
 This option can not be described in fstab. If you specify this option in fstab, the mount fails because s3fs tries to create a bucket each time at mounting. Please use this when starting s3fs on the command line.
 
 #### **dbglevel** ( default="crit" )
-- Set the debug message level. set value as crit(critical), err(error), warn(warning), info(information), dbg(debug) to debug level. default debug level is critical. If s3fs run with "-d" option, the debug level is set information. When s3fs catch the signal SIGUSR2, the debug level is bumpup.
+- Set the debug message level. set value as crit(critical), err(error), warn(warning), info(information), dbg(debug) to debug level. default debug level is critical. If s3fs run with "-d" option, the debug level is set information. When s3fs catch the signal SIGUSR2, the debug level is bumped up.
 
 #### **curldbg**
 - Put the debug message from libcurl when this option is specified.
@@ -246,7 +246,7 @@ s3fs supports chmod (mode) and touch (mtime) by virtue of "x-amz-meta-mode" and 
 
 The stat cache stores file information in memory and can improve performance. It's default setting is to store 10,000 entries which can account for about 4 MB of memory usage. When the stat cache fills up, entries with a low hit count are deleted first. The size of the stat cache is controllable with an option.
 
-s3fs uses /etc/mime.types to "guess" the "correct" content-type based on file name extension. This means that you can copy a website to s3 and serve it up directly from s3 with correct content-types. Uknown file types are assigned "application/octet-stream".
+s3fs uses /etc/mime.types to "guess" the "correct" content-type based on file name extension. This means that you can copy a website to s3 and serve it up directly from s3 with correct content-types. Unknown file types are assigned "application/octet-stream".
 
 # Important Limitations
 ## Eventual Consistency
@@ -258,7 +258,7 @@ The retries option does not address this issue. Your application must either tol
 see [Eventual Consistency](http://code.google.com/p/s3fs/wiki/EventualConsistency)
 ## libcurl version
 s3fs runs with libcurl, then if you use libcurl with libnss, s3fs requires libcurl after version 7.21.5.
-If you use lbcurl(with libnss) under version 7.21.5, s3fs leaks memory.
+If you use libcurl(with libnss) under version 7.21.5, s3fs leaks memory.
 You don't mind about libcurl version when libcurl linked OpenSSL library instead of libnss.
 
 # Release Notes
