@@ -120,12 +120,12 @@ If the official package is old and you want a more recent version (not officiall
 2. Download the RPM package from website above (```Download button```) and install it with ```sudo rpm -i```
 3. Install the filesystem repository for any of the supported OS at [https://download.opensuse.org/repositories/filesystems/](https://download.opensuse.org/repositories/filesystems/):
    Browse inside the folder for your OS, right click on the ```filesystems.repo``` file, and use it with ```zypper ar```. For example for openSUSE 42.3:
-   ```ShellSession
+   ```bash
    zypper ar https://download.opensuse.org/repositories/filesystems/openSUSE_Leap_42.3/filesystems.repo
    ```
 
    Then install the package normally:
-   ```ShellSession
+   ```bash
    sudo zypper in s3fs
    ```
 
@@ -135,7 +135,7 @@ Tested on openSUSE Leap 42.3 and Leap 15.0. Should work as well on any SUSE >= 1
 
 Install prerequisites, clone source, configure, make and install:
 
-```ShellSession
+```bash
 sudo zypper in -y automake curl-devel fuse fuse-devel gcc-c++ libxml2-devel make openssl-devel
 git clone https://github.com/s3fs-fuse/s3fs-fuse
 cd s3fs-fuse/
