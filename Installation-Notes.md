@@ -58,7 +58,8 @@ Tested on Fedora 28 and CentOS 7.
 **Note:** This procedure does NOT work for RHEL6/CentOS 6, as the fuse version provided by the distribution is too old. See the instructions below to get s3fs running unofficially on RHEL6/CentOS 6.
 
 ```bash
-yum install gcc libstdc++-devel gcc-c++ fuse fuse-devel curl-devel libxml2-devel mailcap git automake make openssl-devel
+yum install gcc libstdc++-devel gcc-c++ fuse fuse-devel curl-devel libxml2-devel mailcap git automake make
+yum install openssl-devel # See (*2)
 git clone https://github.com/s3fs-fuse/s3fs-fuse
 cd s3fs-fuse/
 ./autogen.sh
@@ -78,7 +79,8 @@ The following commands will install fuse 2.8.4, but please make sure this is not
 
 Run as root:
 ```bash
-yum install -y gcc libstdc++-devel gcc-c++ curl-devel libxml2-devel mailcap git automake make openssl-devel wget # fuse and s3fs prerequisites
+yum install -y gcc libstdc++-devel gcc-c++ curl-devel libxml2-devel mailcap git automake make wget # fuse and s3fs prerequisites
+yum install openssl-devel # See (*2)
 wget https://github.com/libfuse/libfuse/releases/download/fuse_2_9_4/fuse-2.8.4.tar.gz
 tar zxvf fuse-2.8.4.tar.gz
 cd fuse-2.8.4/ && ./configure && make && make install
