@@ -70,7 +70,7 @@ sudo make install
 
 ### Installing on RHEL6/CentOS 6 (s3fs version >= 1.74)  
 
-s3fs versions from 1.74 require at least `fuse` equal or newer than 2.8.4, which is not available at RHEL6/CentOS 6 as they provide 2.8.3 (and neither RHEL5/CentOS 5 as they provide 2.7.4). See #42 and #279 for details.
+s3fs versions from 1.74 require at least `fuse` equal or newer than 2.8.4, which is not available at RHEL6/CentOS 6 as they provide 2.8.3 (and neither RHEL5/CentOS 5 as they provide 2.7.4). See issues [#42](https://github.com/s3fs-fuse/s3fs-fuse/issues/42) and [#279](https://github.com/s3fs-fuse/s3fs-fuse/issues/279) for details.
 
 That means you need to build and install a newer version of fuse.
 
@@ -96,7 +96,7 @@ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
 make
 sudo make install
 ```
-As an alternative you can build and install RPMs for both fuse and latest stable version for s3fs by using the GitHub repository that is source for the Fedora and EPEL (CentOS/RHEL) s3fs-fuse packages.
+As an alternative you can build and install RPMs for both fuse and latest stable version for s3fs by using the [GitHub repository](https://github.com/juliogonzalez/s3fs-fuse-rpm) that is source for the Fedora and EPEL (CentOS/RHEL) s3fs-fuse packages.
 
 ## Installing on Amazon Linux AMI
 ```bash
