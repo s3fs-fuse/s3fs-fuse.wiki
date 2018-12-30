@@ -26,7 +26,6 @@ make install (as root)
 
 ## Debian / Ubuntu
 
-
 ### Tested on Ubuntu 14.04 LTS
 Install prerequisites, clone source, configure, make and install:
 ```bash
@@ -52,22 +51,53 @@ cd s3fs-fuse/
 make
 sudo make install
 ```
-## Fedora / CentOS
+## Fedora / CentOS / RHEL
 
-Tested on Fedora 14 Desktop Edition and CentOS 5.5 (*Note:* on Nov 25, 2010 with s3fs version 1.16, newer versions of s3fs have not been formally tested on these platforms)
+Tested on Fedora 28 and CentOS 7.
 
-**Note:** See the comment below on how to get FUSE 2.8.4 installed on CentOS 5.5
+**Note:** This procedure does NOT work for RHEL6/CentOS 6, as the fuse version provided by the distribution is too old. See the instructions below to get s3fs running unofficially on RHEL6/CentOS 6.
 
-Install prerequisites before compiling:
 ```bash
-yum install gcc libstdc++-devel gcc-c++ fuse fuse-devel curl-devel libxml2-devel mailcap git automake
+yum install gcc libstdc++-devel gcc-c++ fuse fuse-devel curl-devel libxml2-devel mailcap git automake make openssl-devel
 git clone https://github.com/s3fs-fuse/s3fs-fuse
 cd s3fs-fuse/
 ./autogen.sh
+export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
 ./configure --prefix=/usr --with-openssl # See (*1)
 make
 sudo make install
 ```
+
+### Installing on RHEL6/CentOS 6 (s3fs version >= 1.74)  
+
+s3fs versions from 1.74 require at least fuse >= 2.8.4, which is not available at RHEL6/CentOS 6 (and neither RHEL5/CentOS 5). See #42 and #279 for details.
+
+That means you need to build and install a newer version of fuse.
+
+The following commands will install fuse 2.8.4, but please make sure this is not a problem for your system, and keep in mind you are doing this on your own.
+
+Run as root:
+```bash
+yum install -y gcc libstdc++-devel gcc-c++ curl-devel libxml2-devel mailcap git automake make openssl-devel wget # fuse and s3fs prerequisites
+wget https://github.com/libfuse/libfuse/releases/download/fuse_2_9_4/fuse-2.8.4.tar.gz
+tar zxvf fuse-2.8.4.tar.gz
+cd fuse-2.8.4/ && ./configure && make && make install
+echo -e '\\n/usr/local/lib' >> /etc/ld.so.conf
+ldconfig
+```
+Now you can compile in the same way you would do for RHEL7/CentOS 7, but adding an extra line  (`export`) to point `configure` to the fuse package we compiled above:
+
+```bash
+git clone https://github.com/s3fs-fuse/s3fs-fuse
+cd s3fs-fuse/
+./autogen.sh
+export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+./configure --prefix=/usr --with-openssl # See (*1)
+make
+sudo make install
+```
+As an alternative you can build and install RPMs for both fuse and latest stable version for s3fs by using the GitHub repository that is source for the Fedora and EPEL (CentOS/RHEL) s3fs-fuse packages.
+
 ## Installing on Amazon Linux AMI
 ```bash
 sudo sed -i 's/enabled=0/enabled=1/' /etc/yum.repos.d/epel.repo
@@ -78,33 +108,6 @@ cd s3fs-fuse/
 ./configure --prefix=/usr --with-openssl
 make
 sudo make install
-```
-## Installing on centOS 6 (s3fs version 1.74)  
-
-Please make sure you understand what this script is doing before using to make sure it won't cause any other issues. Use at your own risk.
-
-```bash
-#Run as root...
-yum install -y epel
-yum install -y automake fuse fuse-devel gcc-c++ git libcurl-devel libxml2-devel make openssl-devel # See (*2) 
-
-#Can't use yum for fuse need a different version than is available (CentOS 5)
-
-wget http://sourceforge.net/projects/fuse/files/fuse-2.X/2.8.5/fuse-2.8.5.tar.gz/download
-
-tar zxvf fuse-2.8.5.tar.gz
-
-cd fuse-2.8.5/ && ./configure && make && make install
-
-echo -e '\\n/usr/local/lib' >> /etc/ld.so.conf
-
-ldconfig
-
-wget http://s3fs.googlecode.com/files/s3fs-1.74.tar.gz
-
-tar zxvf s3fs-1.74.tar.gz
-
-(cd s3fs-1.74/ && autoreconf --install && export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig && ./configure --prefix=/usr && make && make install)
 ```
 
 ## SUSE and openSUSE
