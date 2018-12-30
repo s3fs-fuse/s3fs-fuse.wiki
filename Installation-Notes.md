@@ -70,7 +70,7 @@ sudo make install
 
 ### Installing on RHEL6/CentOS 6 (s3fs version >= 1.74)  
 
-s3fs versions from 1.74 require at least fuse >= 2.8.4, which is not available at RHEL6/CentOS 6 (and neither RHEL5/CentOS 5). See #42 and #279 for details.
+s3fs versions from 1.74 require at least `fuse` equal or newer than 2.8.4, which is not available at RHEL6/CentOS 6 as they provide 2.8.3 (and neither RHEL5/CentOS 5 as they provide 2.7.4). See #42 and #279 for details.
 
 That means you need to build and install a newer version of fuse.
 
