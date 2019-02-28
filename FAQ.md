@@ -79,7 +79,8 @@ In the case where the objects below the bucket to be mounted are created by s3fs
 However, objects created with the AWS console, s3cmd or other tools are not set with these permissions.  
 Therefore, when you access such an object, it becomes permission denied.  
 To solve permission denied error, you can use umask/uid/gid/mp_umask and give appropriate permissions and mount the bucket.  
-After updating the file / directory with s3fs, since the permission is set for the object, it will not receive an error for that object even if you do not use these options after that.
+After updating the file / directory with s3fs, since the permission is set for the object, it will not receive an error for that object even if you do not use these options after that.  
+- A: Another common issue which causes this problem is that s3fs by default only lets the user who created the mount to view the directory. To fix this problem see this related question: [**Q: when I mount a bucket only the current user can see it; other users cannot; how do I allow other users to see it?**](#q-when-i-mount-a-bucket-only-the-current-user-can-see-it-other-users-cannot-how-do-i-allow-other-users-to-see-it)
 
 #### Q: Why does my CPU spike at certain times of the day?
 - A: `updatedb` (and `located`) scans your mount points at certain times of the day.  If you have lots of files to index, this will take a lot of CPU.  Solution: Add your mount point to PRUNEPATHS in `/etc/updatedb.conf` so updatedb does not include this when it scans
