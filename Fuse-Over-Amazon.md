@@ -76,6 +76,17 @@ s3fs works with rsync! (as of svn 43) as of r152 s3fs uses x-amz-copy-source for
 
 s3fs will retry s3 transactions on certain error conditions. The default retry count is 2, i.e., s3fs will make 2 retries per s3 transaction (for a total of 3 attempts: 1st attempt + 2 retries) before giving up. You can set the retry count by using the "retries" option, e.g., "-oretries=2".
 
+#### **Utility mode**
+s3fs can be started as a utility mode.  
+This utility mode is used to delete interrupted multipart upload objects.  
+You can list or delete interrupted multipart upload objects as follows:  
+```
+s3fs --incomplete-mpu-list(-u) bucket
+```
+```
+s3fs --incomplete-mpu-abort[=all | =<date format>] bucket
+```
+
 # Options
 
 #### **default_acl** (default="private")
@@ -223,6 +234,12 @@ However, if there is a directory object other than "dir/" in the bucket, specify
 s3fs may not be able to recognize the object correctly if an object created by s3fs exists in the bucket.  
 Please use it when the directory in the bucket is only "dir/" object.
 
+#### **use_wtf8** ( support arbitrary file system encoding )
+S3 requires all object names to be valid utf-8.
+But some clients, notably Windows NFS clients, use their own encoding.  
+This option re-encodes invalid utf-8 object names into valid utf-8 by mapping offending codes into a 'private' codepage of the Unicode set.  
+Useful on clients not using utf-8 as their file system encoding.
+
 #### **createbucket**
 - create new bucket at starting to run s3fs  
 Attempts to create a new bucket immediately after starting s3fs. If new creation is impossible, s3fs ends with error. If you can create a bucket, mount the created bucket and start s3fs normally.  
@@ -234,19 +251,24 @@ This option can not be described in fstab. If you specify this option in fstab, 
 #### **curldbg**
 - Put the debug message from libcurl when this option is specified.
 
+#### **Utility mode Options**
+##### **-u** or **--incomplete-mpu-list**
+Lists multipart incomplete objects uploaded to the specified bucket.
+
+##### **--incomplete-mpu-abort(=all or =<date format>)**
+Delete the multipart incomplete object uploaded to the specified bucket.  
+If `all` is specified for this option, all multipart incomplete objects will be deleted.
+If you specify no argument as an option, objects older than 24 hours(24H) will be deleted(This is the default value).  
+You can specify an optional date format. It can be specified as year, month, day, hour, minute, second, and it is expressed as `Y`, `M`, `D`, `h`, `m`, `s` respectively.  
+For example, `1Y6M10D12h30m30s`.  
+
 # Details
-
-If enabled via "use_cache" option, s3fs automatically maintains a local cache of files in the folder specified by use_cache. Whenever s3fs needs to read or write a file on s3 it first downloads the entire file locally to the folder specified by use_cache and operates on it. When fuse release() is called, s3fs will re-upload the file to s3 if it has been changed. s3fs uses md5 checksums to minimize downloads from s3. Note: this is different from the stat cache (see below).
-
-Local file caching works by calculating and comparing md5 checksums (ETag HTTP header).
-
-The folder specified by use_cache is just a local cache. It can be deleted at any time. s3fs re-builds it on demand. Note: this directory grows unbounded and can fill up a file system dependent upon the bucket and reads to that bucket. Take precaution by using a quota system or routinely clearing the cache (or some other method).
-
-s3fs supports chmod (mode) and touch (mtime) by virtue of "x-amz-meta-mode" and "x-amz-meta-mtime" custom meta headers. as of r149 s3fs uses x-amz-copy-source, this means that s3fs no longer needs to operate in a brute-force manner; much faster now (one minor performance-related corner case left to solve... /usr/bin/touch)
-
-The stat cache stores file information in memory and can improve performance. It's default setting is to store 10,000 entries which can account for about 4 MB of memory usage. When the stat cache fills up, entries with a low hit count are deleted first. The size of the stat cache is controllable with an option.
-
-s3fs uses /etc/mime.types to "guess" the "correct" content-type based on file name extension. This means that you can copy a website to s3 and serve it up directly from s3 with correct content-types. Unknown file types are assigned "application/octet-stream".
+If enabled via "use_cache" option, s3fs automatically maintains a local cache of files in the folder specified by use_cache. Whenever s3fs needs to read or write a file on s3 it first downloads the entire file locally to the folder specified by use_cache and operates on it. When fuse release() is called, s3fs will re-upload the file to s3 if it has been changed. s3fs uses md5 checksums to minimize downloads from s3. Note: this is different from the stat cache (see below).  
+Local file caching works by calculating and comparing md5 checksums (ETag HTTP header).  
+The folder specified by use_cache is just a local cache. It can be deleted at any time. s3fs re-builds it on demand. Note: this directory grows unbounded and can fill up a file system dependent upon the bucket and reads to that bucket. Take precaution by using a quota system or routinely clearing the cache (or some other method).  
+s3fs supports chmod (mode) and touch (mtime) by virtue of "x-amz-meta-mode" and "x-amz-meta-mtime" custom meta headers. as of r149 s3fs uses x-amz-copy-source, this means that s3fs no longer needs to operate in a brute-force manner; much faster now (one minor performance-related corner case left to solve... /usr/bin/touch)  
+The stat cache stores file information in memory and can improve performance. It's default setting is to store 10,000 entries which can account for about 4 MB of memory usage. When the stat cache fills up, entries with a low hit count are deleted first. The size of the stat cache is controllable with an option.  
+s3fs uses /etc/mime.types to "guess" the "correct" content-type based on file name extension. This means that you can copy a website to s3 and serve it up directly from s3 with correct content-types. Unknown file types are assigned "application/octet-stream".  
 
 # Important Limitations
 ## Eventual Consistency
@@ -292,4 +314,3 @@ Here is a list of other Amazon S3 filesystems:
 Other tools that combine with s3fs in useful ways:
 
 - [S3Proxy](https://github.com/andrewgaul/s3proxy) - allows applications using the S3 API to access other object stores, e.g., EMC Atmos, Microsoft Azure, OpenStack Swift
-
