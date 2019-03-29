@@ -87,3 +87,16 @@ After updating the file / directory with s3fs, since the permission is set for t
 
 #### Q: Why does my AWS S3 bill cost a lot more than the storage fee?
 - A: ListBucket and HeadObject API calls were being made `updatedb` (and `located`).  Solution: Add your mount point to PRUNEPATHS in `/etc/updatedb.conf` so updatedb does not include this when it scans
+
+#### Q: Could not mount with specifying the path under Bucket
+- A: s3fs can specify the path below Bucket and mount that path.  
+However, in rare cases it fails to specify a path and mount it.  
+In order to mount by specifying a path, the path must be a directory object that s3fs can recognize.  
+When a directory object is created in the bucket by a tool other than s3fs, it may not be recognized as a directory by s3fs.  
+_(The directory object should be `path/` name for recognized for s3fs.)_   
+As a workaround, first you mount only bucket to mount point by s3fs, and you create a desired path as directory or update the directory information by chmod/chown etc.  
+After that, you umount it, and you mount the directory(specified the bucket and the path) to mount point.  
+And if the path can be recognized by s3fs as a directory object, it can be mounted.  
+When mounting, you also need to specify the endpoint correctly.  
+If you get an `AuthorizationHeaderMalformed` error, you need to specify the correct end-point with the `endpoint` option.  
+
