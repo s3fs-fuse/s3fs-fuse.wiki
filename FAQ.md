@@ -100,3 +100,10 @@ And if the path can be recognized by s3fs as a directory object, it can be mount
 When mounting, you also need to specify the endpoint correctly.  
 If you get an `AuthorizationHeaderMalformed` error, you need to specify the correct end-point with the `endpoint` option.  
 
+#### Q: Becomes unstable using updatedb(kicked OOM Killer)
+- A: If you are using updatedb, you may have to exclude the s3fs mount point in /etc/updatedb.conf.  
+If you are mounting a bucket which has a lot of files, updatedb's behavior can make your system unstable.  
+Then you should edit /etc/updatedb.conf and set PRUNEFS and PRUNEPATHS to avoid this problem.  
+If you are using the s3fs use_cache option, you may also need to specify a cache directory.  
+Please set properly while checking the system status.  
+
