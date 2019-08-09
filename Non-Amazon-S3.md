@@ -15,6 +15,8 @@ s3fs BUCKET PATH \
     -o nomultipart
 ```
 
+* [gcsfuse](https://github.com/GoogleCloudPlatform/gcsfuse/)
+
 ## S3Proxy
 
 [S3Proxy](https://github.com/gaul/s3proxy) allows mounting non-S3 buckets, e.g., Microsoft Azure Blob.
@@ -32,4 +34,4 @@ s3fs BUCKET PATH \
     -o url=https://s3.wasabisys.com
 ```
 
-[Further information](https://wasabi-support.zendesk.com/hc/en-us/articles/115001744651-How-do-I-use-S3FS-with-Wasabi-)
+* [further information](https://wasabi-support.zendesk.com/hc/en-us/articles/115001744651-How-do-I-use-S3FS-with-Wasabi-)
