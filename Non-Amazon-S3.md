@@ -24,3 +24,12 @@ s3fs BUCKET PATH \
     -o url=http://127.0.0.1:8081 \
     -o use_path_request_style
 ```
+
+## Wasabi
+
+```
+s3fs BUCKET PATH \
+    -o url=https://s3.wasabisys.com
+```
+
+[Further information](https://wasabi-support.zendesk.com/hc/en-us/articles/115001744651-How-do-I-use-S3FS-with-Wasabi-)
