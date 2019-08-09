@@ -15,6 +15,7 @@ s3fs BUCKET PATH \
     -o nomultipart
 ```
 
+* [more detailed instructions](https://github.com/s3fs-fuse/s3fs-fuse/wiki/Google-Cloud-Storage)
 * [gcsfuse](https://github.com/GoogleCloudPlatform/gcsfuse/)
 
 ## S3Proxy
