@@ -36,3 +36,9 @@ s3fs BUCKET PATH \
 ```
 
 * [Wasabi documentation](https://wasabi-support.zendesk.com/hc/en-us/articles/115001744651-How-do-I-use-S3FS-with-Wasabi-)
+
+## Minio
+
+```
+s3fs BUCKET PATH -o use_path_request_style -o url=http://minio.server:9000/
+```
