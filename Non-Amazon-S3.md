@@ -42,3 +42,10 @@ s3fs BUCKET PATH \
 ```
 s3fs BUCKET PATH -o use_path_request_style -o url=http://minio.server:9000/
 ```
+
+## Yandex Cloud
+```
+s3fs BUCKET PATH \
+    -o url=https://storage.yandexcloud.net \
+    -o use_path_request_style
+```
