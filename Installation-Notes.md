@@ -87,6 +87,8 @@ cd fuse-2.8.4/ && ./configure && make && make install
 echo -e '\\n/usr/local/lib' >> /etc/ld.so.conf
 ldconfig
 ```
+Note: If s3fs command execution results in following message with “s3fs: error while loading shared libraries: libfuse.so.2: cannot open shared object file: No such file or directory”, you need to `yum install fuse-libs`
+
 Now you can compile in the same way you would do for RHEL7/CentOS 7, but adding an extra line  (`export`) to point `configure` to the fuse package we compiled above:
 
 ```bash
