@@ -51,6 +51,10 @@ cd s3fs-fuse/
 make
 sudo make install
 ```
+### Build .deb from within Docker
+
+Here is [a Dockerfile which will build a `.deb` package for s3fs based on a given commit](https://github.com/maresb/docker-build-s3fs).
+
 ## Fedora / CentOS / RHEL
 
 Tested on Fedora 28 and CentOS 7.
