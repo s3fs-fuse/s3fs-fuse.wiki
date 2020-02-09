@@ -51,7 +51,7 @@ cd s3fs-fuse/
 make
 sudo make install
 ```
-### Build .deb from within Docker
+### Build .deb for Ubuntu 18.04 from within Docker
 
 Here is [a Dockerfile which will build a `.deb` package for s3fs based on a given commit](https://github.com/maresb/docker-build-s3fs).
 
