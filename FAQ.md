@@ -7,9 +7,13 @@
 - an entry in /etc/fstab (optional - ** requires fuse to be fully installed ** issue #115)
 - the file $HOME/.passwd-s3fs or /etc/passwd-s3fs (optional)
 - the folder specified by use_cache (optional) a local file cache automatically maintained by s3fs, enabled with "use_cache" option, e.g., -ouse_cache=/tmp
-- the file /etc/mime.types
-  * map of file extensions to Content-types
+- the file mime.types
+  * This file is used for map of file extensions to Content-types
   * on Fedora /etc/mime.types comes from mailcap, so, you can either (a) create this file yourself or (b) do a yum install mailcap
+  * Usually, s3fs tries to detect /etc/mime.types as default regardless of the OS
+  * Else s3fs tries to detect /etc/apache2/mime.types if OS is macOS
+  * s3fs exits with an error if these files are not exist
+  * Alternatively, you can set mime.types file path with mime option without detecting these default files
 - stores files natively and transparently in amazon s3; you can access files with other tools, e.g., jets3t
 
 #### Q:Why do I get "Input/output error"?
