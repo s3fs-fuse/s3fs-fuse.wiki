@@ -12,7 +12,7 @@
   make install (as root)
 ```
 
-## From github repository
+## From GitHub repository
 ```bash
 git clone https://github.com/s3fs-fuse/s3fs-fuse.git
 cd s3fs-fuse/
@@ -38,19 +38,7 @@ cd s3fs-fuse/
 make
 sudo make install
 ```
-### Tested on Ubuntu 10.10, Ubuntu 12.04.3 LTS
 
-Install prerequisites, clone source, configure, make and install:
-```bash
-sudo apt-get install build-essential libfuse-dev fuse-utils libxml2-dev mime-support automake libtool
-sudo apt-get install libcurl4-openssl-dev # See (*2) 
-git clone https://github.com/s3fs-fuse/s3fs-fuse
-cd s3fs-fuse/
-./autogen.sh
-./configure --prefix=/usr --with-openssl # See (*1)
-make
-sudo make install
-```
 ### Build .deb for Ubuntu 18.04 from within Docker
 
 Here is [a Dockerfile which will build a `.deb` package for s3fs based on a given commit](https://github.com/maresb/docker-build-s3fs).
