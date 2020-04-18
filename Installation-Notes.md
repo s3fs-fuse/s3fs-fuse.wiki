@@ -4,12 +4,12 @@
 
 **Download:** [Latest version](https://github.com/s3fs-fuse/s3fs-fuse/releases)
 ```bash
-  tar xvzf s3fs-fuse-1.74.tar.gz
-  cd s3fs-fuse-1.74/
-  ./autogen.sh
-  ./configure --prefix=/usr # See (*1)
-  make
-  make install (as root)
+tar xvzf s3fs-fuse-1.86.tar.gz
+cd s3fs-fuse-1.86/
+./autogen.sh
+./configure --prefix=/usr # See (*1)
+make
+make install (as root)
 ```
 
 ## From GitHub repository
