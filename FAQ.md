@@ -36,6 +36,9 @@
 #### Q: How does the local file cache work?
 - A: It is unbounded! if you want you can use a cron job (e.g., script in /etc/cron.daily) to periodically purge "~/.s3fs"... due to the reference nature of posix file systems a periodic purge will *not* interfere with the normal operation of s3fs local file cache...!
 
+#### Q: When are the contents of a file guaranteed to be stored on S3?
+- A: s3fs will upload contents of a file when the "close" is called from userspace, which in turn provokes "s3fs_flush" to be called. "s3fs_flush" is a synchronous call, which means that after "close" returns in userspace, all modified data has been uploaded to S3 (except on errors, of course). If you want to make sure data has been updated in S3 before closing the file, call "fsync" from userspace, which will trigger s3fs' "s3fs_fsync", uploading all modified file contents to S3 synchronously.
+
 #### Q: s3fs uses x-amz-meta custom meta headers... will s3fs clobber any existing x-amz-meta custom header headers?
 - A: No!
 
