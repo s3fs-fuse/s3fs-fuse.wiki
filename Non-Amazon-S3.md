@@ -1,5 +1,15 @@
 s3fs supports a variety of non-Amazon S3 services.  Users can override the default URL via the `-o url=https://` option.  Some providers do not support the full S3 API, e.g., lacking multi-part upload.  Examples follow:
 
+## Backblaze
+
+```
+s3fs BUCKET PATH \
+    -o url=https://s3.us-west-001.backblazeb2.com \
+    -o nomixupload
+```
+
+Replace the endpoint with the one [corresponding to your bucket](https://secure.backblaze.com/b2_buckets.htm).
+
 ## DreamObjects
 
 ```
