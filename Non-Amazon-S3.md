@@ -8,7 +8,8 @@ s3fs BUCKET PATH \
     -o nomixupload
 ```
 
-Replace the endpoint with the one [corresponding to your bucket](https://secure.backblaze.com/b2_buckets.htm).
+* [endpoint instructions](https://secure.backblaze.com/b2_buckets.htm)
+* [b2_fuse](https://github.com/sondree/b2_fuse)
 
 ## DreamObjects
 
