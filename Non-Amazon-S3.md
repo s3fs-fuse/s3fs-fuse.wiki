@@ -28,6 +28,14 @@ s3fs BUCKET PATH \
 * [more detailed instructions](https://github.com/s3fs-fuse/s3fs-fuse/wiki/Google-Cloud-Storage)
 * [gcsfuse](https://github.com/GoogleCloudPlatform/gcsfuse/)
 
+## Minio
+
+```
+s3fs BUCKET PATH \
+    -o url=http://minio.server:9000/ \
+    -o use_path_request_style
+```
+
 ## S3Proxy
 
 [S3Proxy](https://github.com/gaul/s3proxy) allows mounting non-S3 buckets, e.g., Microsoft Azure Blob.
@@ -46,12 +54,6 @@ s3fs BUCKET PATH \
 ```
 
 * [Wasabi documentation](https://wasabi-support.zendesk.com/hc/en-us/articles/115001744651-How-do-I-use-S3FS-with-Wasabi-)
-
-## Minio
-
-```
-s3fs BUCKET PATH -o use_path_request_style -o url=http://minio.server:9000/
-```
 
 ## Yandex Cloud
 ```
