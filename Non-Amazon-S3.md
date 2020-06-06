@@ -5,7 +5,7 @@ s3fs supports a variety of non-Amazon S3 services.  Users can override the defau
 ```
 s3fs BUCKET PATH \
     -o url=https://oss-ap-northeast-1.aliyuncs.com \
-    -o nomultipart
+    -o nomixupload
 ```
 
 * [endpoints](https://www.alibabacloud.com/help/doc-detail/31837.htm)
