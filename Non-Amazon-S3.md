@@ -57,6 +57,15 @@ s3fs BUCKET PATH \
     -o use_path_request_style
 ```
 
+## Scaleway
+
+```
+s3fs BUCKET PATH \
+    -o url=https://s3.nl-ams.scw.cloud
+```
+
+* [How to use Object Storage with s3fs](https://www.scaleway.com/en/docs/object-storage-with-s3fs/)
+
 ## Wasabi
 
 ```
