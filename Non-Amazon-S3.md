@@ -39,6 +39,18 @@ s3fs BUCKET PATH \
 * [more detailed instructions](https://github.com/s3fs-fuse/s3fs-fuse/wiki/Google-Cloud-Storage)
 * [gcsfuse](https://github.com/GoogleCloudPlatform/gcsfuse/)
 
+## IBM Cloud Object Store
+
+TODO: add endpoint
+
+To use IBM IAM Authentication, use the `-o ibm_iam_auth` option, and specify the Service Instance ID and API Key in your credentials file:
+
+```
+echo SERVICEINSTANCEID:APIKEY > /path/to/passwd
+```
+
+The Service Instance ID is only required when using the `-o create_bucket` option.
+
 ## Minio
 
 ```
