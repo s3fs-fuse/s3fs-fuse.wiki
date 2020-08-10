@@ -4,8 +4,8 @@
 
 **Download:** [Latest version](https://github.com/s3fs-fuse/s3fs-fuse/releases)
 ```bash
-tar xvzf s3fs-fuse-1.86.tar.gz
-cd s3fs-fuse-1.86/
+tar xvzf s3fs-fuse-1.87.tar.gz
+cd s3fs-fuse-1.87/
 ./autogen.sh
 ./configure --prefix=/usr # See (*1)
 make
@@ -47,7 +47,7 @@ Here is [a Dockerfile which will build a `.deb` package for s3fs based on a give
 
 Tested on Fedora 28 and CentOS 7.
 
-**Note:** This procedure does NOT work for RHEL6/CentOS 6, as the fuse version provided by the distribution is too old. See the instructions below to get s3fs running unofficially on RHEL6/CentOS 6.
+**Note:** This procedure does NOT work for RHEL6/CentOS 6, as s3fs does not support such distributions since v1.87
 
 ```bash
 yum install gcc libstdc++-devel gcc-c++ fuse fuse-devel curl-devel libxml2-devel mailcap git automake make
@@ -62,6 +62,8 @@ sudo make install
 ```
 
 ### RHEL6/CentOS 6 (s3fs version >= 1.74)  
+
+**WARNING**: s3fs 1.87 removed the support for [RHEL6/CentOS6](https://github.com/s3fs-fuse/s3fs-fuse/issues/1354). If you want to use s3fs on RHEL/CentOS6 the last version you can compile is 1.86
 
 s3fs versions from 1.74 require at least `fuse` equal or newer than 2.8.4, which is not available at RHEL6/CentOS 6 as they provide 2.8.3 (and neither RHEL5/CentOS 5 as they provide 2.7.4). See issues [#42](https://github.com/s3fs-fuse/s3fs-fuse/issues/42) and [#279](https://github.com/s3fs-fuse/s3fs-fuse/issues/279) for details.
 
