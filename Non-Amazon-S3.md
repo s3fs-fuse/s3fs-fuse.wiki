@@ -1,4 +1,12 @@
 s3fs supports a variety of non-Amazon S3 services.  Users can override the default URL via the `-o url=https://` option.  Some providers do not support the full S3 API, e.g., lacking multi-part upload.  Examples follow:
+## Tencent Cloud Object Store
+
+```
+s3fs BUCKET PATH \
+    -o url=https://cos.ap-shanghai.myqcloud.com
+```
+
+* [endpoints](https://cloud.tencent.com/document/product/436/6224)
 
 ## Alibaba
 
