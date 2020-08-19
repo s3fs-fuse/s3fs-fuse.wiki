@@ -6,6 +6,9 @@ Please submit usage/support questions to the [Issues](https://github.com/s3fs-fu
 
 # What's New
 
+- [v1.87](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.87) fixed many bugs etc.
+- [v1.86](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.86) fixed many bugs etc.
+- [v1.85](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.85) fixed many bugs etc.
 - [v1.84](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.84) fixed many bugs etc.
 - [v1.83](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.83) fixed many bugs etc.
 - [v1.82](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.82) not fallback to http.
@@ -94,6 +97,15 @@ s3fs --incomplete-mpu-abort[=all | =<date format>] bucket
 empty string means do not send header.
 - see http://aws.amazon.com/documentation/s3/ for the full list of canned acls.
 
+#### **umask** (default="0000")
+- Sets umask for files under the mountpoint.  
+This can allow users other than the mounting user to read and write to files that they did not create.
+
+#### **mp_umask** (default="0000")
+- Sets umask for the mount point directory.  
+If allow_other option is not set, s3fs allows access to the mount point only to the owner.  
+In the opposite case s3fs allows access to all users as the default. But if you set the allow_other with this option, you can control the permissions of the mount point by this option like umask.
+
 #### **prefix** (default="") (coming soon!)
 - a prefix to append to all s3 objects
 - For now, you can specify via `s3fs mybucket:/path/prefix/`
@@ -103,6 +115,17 @@ empty string means do not send header.
 
 #### **use_cache** (default="" which means disabled)
 - local folder to use for local file cache
+
+#### **check_cache_dir_exist** (default is disable)
+- If use_cache is set, check if the cache directory exists. If this option is not specified, it will be created at runtime when the cache directory does not exist.
+
+#### **del_cache**
+- Delete local file cache when s3fs starts and exits.
+
+#### **storage_class** (default="standard")
+- Store object with specified storage class.  
+this option replaces the old option use_rrs.  
+Possible values: standard, standard_ia, onezone_ia, reduced_redundancy, intelligent_tiering, and glacier.
 
 #### **use_rrs** (default="" which means disabled)
 - use Amazon's Reduced Redundancy Storage
@@ -139,6 +162,9 @@ The file has many lines, one line means one custom key.
 So that you can keep all SSE-C keys in file, that is SSE-C key history.  
 AWSSSECKEYS environment is as same as this file contents.
 
+#### **ssl_verify_hostname** (default="2")
+- When 0, do not verify the SSL certificate against the hostname.
+
 #### **passwd_file** (default="")
 - specify the path to the password file, over-rides looking for the password in in $HOME/.passwd-s3fs and /etc/passwd-s3fs
 
@@ -152,6 +178,12 @@ Note that this format matches the AWS CLI format and differs from the s3fs passw
 #### **public_bucket** (default="" which means disabled)
 - anonymously mount a public bucket when set to 1, ignores the $HOME/.passwd-s3fs and /etc/passwd-s3fs files.  
 S3 does not allow copy object api for anonymous users, then s3fs sets nocopyapi option automatically when public_bucket=1 option is specified.
+
+#### **bucket**
+- if it is not specified bucket name (and path) in  command  line, must specify this option after -o option for bucket name.
+
+#### **no_check_certificate** (default is disable)
+- Server certificate won't be checked against the available certificate authorities.
 
 #### **connect_timeout** (default="10" seconds)
 - time to wait for connection before giving up
@@ -172,11 +204,19 @@ If you do not use https, please specify the URL with the url option.
 #### **stat_cache_expire** (default is no expire)
 - specify expire time(seconds) for entries in the stat cache.
 
+#### **stat_cache_interval_expire** (default is 900)
+- specify expire time(seconds) for entries in the stat cache and symbolic link cache.  
+This expire time is based on the time from the last access time of those cache.  
+This option is exclusive with stat_cache_expire, and is left for compatibility with older versions.
+
 #### **enable_noobj_cache** (default is disable)
 - enable cache entries for the object which does not exist.
 
 #### **nodnscache**
 - s3fs is always using dns cache, this option make dns cache disable.
+
+#### **nosscache**
+- s3fs is always using SSL session cache, this option make SSL session cache disable.
 
 #### **nomultipart**
 - disable multipart uploads.
@@ -187,11 +227,32 @@ If you do not use https, please specify the URL with the url option.
 #### **parallel_count** (default="5")
 - number of parallel request for downloading/uploading large objects. s3fs uploads large object(over 20MB) by multipart post request, and sends parallel requests. This option limits parallel request count which s3fs requests at once.
 
+#### **multipart_size** (default="10")
+- Part size, in MB, for each multipart request. The minimum value is 5 MB and the maximum value is 5 GB.
+
+#### **ensure_diskfree** (default="0")
+- sets MB to ensure disk free space.  
+This option means the threshold of free space size on disk which is used for the cache file by s3fs.  
+s3fs makes file for downloading, uploading and caching files.  
+If the disk free space is smaller than this value, s3fs do not use diskspace as possible in exchange for the performance.
+
+#### **singlepart_copy_limit** (default="512")
+- Maximum size, in MB, of a single-part copy before trying  multipart copy.
+
 #### **enable_content_md5** (default is disable)
 - verifying  uploaded  data  without  multipart by content-md5 header.
 
+#### **host** (default="https://s3.amazonaws.com")
+- Set a non-Amazon host, e.g., https://example.com.
+
+#### **servicepath** (default="/")
+- Set a service path when the non-Amazon host requires a prefix.
+
 #### **noxmlns**
 - disable  registering  xml name space for response of ListBucketResult and ListVersionsResult etc. Default name space is looked up from "http://s3.amazonaws.com/doc/2006-03-01".
+
+#### **ibm_iam_endpoint** (default="https://iam.bluemix.net")
+- Sets the URL to use for IBM IAM authentication.
 
 #### **ecs** ( default is disable )
 This option instructs s3fs to query the ECS container credential metadata address instead of the instance metadata address.
@@ -202,6 +263,17 @@ This option instructs s3fs to query the ECS container credential metadata addres
 #### **ibm_iam_auth** ( default is not using IBM IAM authentication )
 This option instructs s3fs to use IBM IAM authentication. In this mode, the AWSAccessKey and AWSSecretKey will be used as IBM's Service-Instance-ID and APIKey, respectively.
 
+#### **use_session_token**
+- Indicate that session token should be provided.  
+If credentials are provided by environment variables this switch forces presence check of AWSSESSIONTOKEN variable.  
+Otherwise an error is returned.
+
+#### **nomixupload**
+- Disable copy in multipart uploads.  
+Disable to use PUT(copy api) when multipart uploading large size objects.  
+By default, when doing multipart upload, the range of unchanged data will use PUT (copy api) whenever possible.  
+When nocopyapi or norenameapi is specified, use of PUT(copy api) is invalidated even if this option is not specified.
+
 #### **nocopyapi**
 - for  a  distributed object storage which is compatibility S3 API without PUT(copy api).  If you set this option, s3fs do not  use PUT  with  "x-amz-copy-source"(copy  api).
 
@@ -211,11 +283,25 @@ This option instructs s3fs to use IBM IAM authentication. In this mode, the AWSA
 #### **use_path_request_style**
 - Enable compatibility with  S3-like APIs which do not  support  the virtual-host  request  style,  by  using  the older path request style.
 
+#### **noua**
+- Suppress User-Agent header.  
+Usually s3fs outputs of the User-Agent in "s3fs/<version> (commit hash <hash>; <using ssl library name>)" format.  
+If this option is specified, s3fs suppresses the output of the User-Agent.
+
 #### **cipher_suites**
 - Customize the list of TLS cipher suites  
 Expects a colon separated list of cipher suite names.  
 A list of available cipher suites, depending on your TLS engine, can be found on the CURL library documentation:  
 https://curl.haxx.se/docs/ssl-ciphers.html
+
+#### **instance_name**
+- The instance name of the current s3fs mountpoint.  
+This name will be added to logging messages and user agent headers sent by s3fs.
+
+#### **mime** (default="/etc/mime.types")
+- Specify the path of the mime.types file.  
+If this option is not specified, the existence of "/etc/mime.types" is checked, and that file is loaded as mime information.  
+If this file does not exist on macOS, then "/etc/apache2/mime.types" is checked as well.
 
 #### **complement_stat**
 - complement lack of file/directory mode  
@@ -240,16 +326,41 @@ But some clients, notably Windows NFS clients, use their own encoding.
 This option re-encodes invalid utf-8 object names into valid utf-8 by mapping offending codes into a 'private' codepage of the Unicode set.  
 Useful on clients not using utf-8 as their file system encoding.
 
+#### **requester_pays** (default is disable)
+- This option instructs s3fs to enable requests involving Requester Pays buckets (It includes the 'x-amz-request-payer=requester' entry in the request header).
+
+#### **sigv2** (default is signature version 4)
+- Sets signing AWS requests by using Signature Version 2.
+
 #### **createbucket**
 - create new bucket at starting to run s3fs  
 Attempts to create a new bucket immediately after starting s3fs. If new creation is impossible, s3fs ends with error. If you can create a bucket, mount the created bucket and start s3fs normally.  
 This option can not be described in fstab. If you specify this option in fstab, the mount fails because s3fs tries to create a bucket each time at mounting. Please use this when starting s3fs on the command line.
+
+#### **endpoint** (default="us-east-1")
+- Sets the endpoint to use on signature version 4.  
+If this option is not specified, s3fs uses "us-east-1" region as the default.  
+If the s3fs could not connect to the region specified by this option, s3fs could not run.  
+But if you do not specify this option, and if you can not connect with the default region, s3fs will retry to automatically connect to the other region.  
+So s3fs can know the correct region name, because s3fs can find it in an error from the S3 server.
+
+#### **use_xattr** (default is not handling the extended attribute)
+- Enable to handle the extended attribute (xattrs).  
+If you set this option, you can use the extended attribute.  
+For example, encfs and ecryptfs need to support the extended attribute.  
+Notice: if s3fs handles the extended attribute, s3fs can not work to copy command with preserve=mode.
 
 #### **dbglevel** ( default="crit" )
 - Set the debug message level. set value as crit(critical), err(error), warn(warning), info(information), dbg(debug) to debug level. default debug level is critical. If s3fs run with "-d" option, the debug level is set information. When s3fs catch the signal SIGUSR2, the debug level is bumped up.
 
 #### **curldbg**
 - Put the debug message from libcurl when this option is specified.
+
+#### **set_check_cache_sigusr1** (default is disable)
+- If the cache is enabled, you can check the integrity of the cache file and the cache file's stats info file.  
+This option is specified and when sending the SIGUSR1 signal to the s3fs process checks the cache status at that time.  
+This option can take a file path as parameter to output the check result to that file.  
+The file path parameter can be omitted. If omitted, the result will be output to stdout or syslog.
 
 #### **Utility mode Options**
 ##### **-u** or **--incomplete-mpu-list**
@@ -314,3 +425,4 @@ Here is a list of other Amazon S3 filesystems:
 Other tools that combine with s3fs in useful ways:
 
 - [S3Proxy](https://github.com/andrewgaul/s3proxy) - allows applications using the S3 API to access other object stores, e.g., EMC Atmos, Microsoft Azure, OpenStack Swift
+
