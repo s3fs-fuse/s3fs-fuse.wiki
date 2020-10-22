@@ -59,6 +59,14 @@ s3fs BUCKET PATH \
     -o use_path_request_style
 ```
 
+## Oracle Cloud Object Storage
+```
+# echo  "$AWSACCESSKEYID:$AWSSECRETACCESSKEY" > /root/.passwd-s3fs
+# s3fs docker-shared-bucket /mnt -o url=https://[tenant-id].compat.objectstorage.[region-id].oraclecloud.com/ -o nomultipart -o use_path_request_style
+# cat /etc/fstab
+docker-shared-bucket /object-storage fuse.s3fs _netdev,allow_other,use_path_request_style,url=https://[tenant-id].compat.objectstorage.[region-id].oraclecloud.com/ 0 0
+```
+For details on how to get tenant-id, region-id and AWSACCESSKEYID/AWSSECRETACCESSKEY values please follow this post [Using Oracle Cloud Object Storage as Docker Volume](https://marcelo-ochoa.medium.com/using-oracle-cloud-object-storage-as-docker-volume-3ec7882f51b7).
 ## S3Proxy
 
 [S3Proxy](https://github.com/gaul/s3proxy) allows mounting non-S3 buckets, e.g., Microsoft Azure Blob.
@@ -103,11 +111,3 @@ s3fs BUCKET PATH \
     -o use_path_request_style
 ```
 
-## Oracle Cloud Object Storage
-```
-# echo  "$AWSACCESSKEYID:$AWSSECRETACCESSKEY" > /root/.passwd-s3fs
-# s3fs docker-shared-bucket /mnt -o url=https://[tenant-id].compat.objectstorage.[region-id].oraclecloud.com/ -o nomultipart -o use_path_request_style
-# cat /etc/fstab
-docker-shared-bucket /object-storage fuse.s3fs _netdev,allow_other,use_path_request_style,url=https://[tenant-id].compat.objectstorage.[region-id].oraclecloud.com/ 0 0
-```
-For details on how to get tenant-id, region-id and AWSACCESSKEYID/AWSSECRETACCESSKEY values please follow this post [Using Oracle Cloud Object Storage as Docker Volume](https://marcelo-ochoa.medium.com/using-oracle-cloud-object-storage-as-docker-volume-3ec7882f51b7).
