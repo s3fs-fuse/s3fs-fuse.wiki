@@ -39,9 +39,9 @@ make
 sudo make install
 ```
 
-### Build .deb for Ubuntu 18.04 from within Docker
+### Build .deb for Ubuntu 18.04/20.04 from within Docker
 
-Here is [a Dockerfile which will build a `.deb` package for s3fs based on a given commit](https://github.com/maresb/docker-build-s3fs).
+Here is [a Dockerfile which will build a `.deb` package for s3fs based on a given commit](https://github.com/maresb/docker-build-s3fs). The resulting files are also available for download.
 
 ## Fedora / CentOS / RHEL
 
