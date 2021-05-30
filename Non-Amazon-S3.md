@@ -14,8 +14,7 @@ s3fs BUCKET PATH \
 
 ```
 s3fs BUCKET PATH \
-    -o url=https://s3.us-west-001.backblazeb2.com \
-    -o nomixupload
+    -o url=https://s3.us-west-001.backblazeb2.com
 ```
 
 * [endpoint instructions](https://secure.backblaze.com/b2_buckets.htm)
