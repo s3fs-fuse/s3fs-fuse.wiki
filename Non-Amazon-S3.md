@@ -29,10 +29,19 @@ s3fs BUCKET PATH \
 
 ## Google Cloud Storage
 
+With s3fs 1.89 or earlier:
+
 ```
 s3fs BUCKET PATH \
     -o url=https://storage.googleapis.com \
     -o nomultipart
+```
+
+With s3fs 1.90 or later:
+
+```
+s3fs BUCKET PATH \
+    -o url=https://storage.googleapis.com
 ```
 
 * [more detailed instructions](https://github.com/s3fs-fuse/s3fs-fuse/wiki/Google-Cloud-Storage)
