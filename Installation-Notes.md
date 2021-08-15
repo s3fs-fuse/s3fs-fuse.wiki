@@ -22,21 +22,6 @@ make
 make install (as root)
 ```
 
-## From conda-forge
-
-The [conda-forge](https://conda-forge.org) project provides an open-source package management ecosystem, written mostly in Python.
-
-The most efficient method to get s3fs is to install [Mambaforge](https://github.com/conda-forge/miniforge#mambaforge). Then run
-```bash
-mamba install -c conda-forge s3fs-fuse
-```
-Alternatively, install [Anaconda](https://docs.anaconda.com/anaconda/install/index.html), [Miniconda](https://docs.conda.io/en/latest/miniconda.html), or [Miniforge](https://github.com/conda-forge/miniforge), and run
-```bash
-conda install -c conda-forge s3fs-fuse
-```
-
-Any issues should be reported to the conda-forge [s3fs-fuse feedstock](https://github.com/conda-forge/s3fs-fuse-feedstock).
-
 # Notes for Specific Operating Systems
 
 ## Debian / Ubuntu
@@ -176,3 +161,18 @@ Depending on a library to use, please install the developer package.
 
 (*3)
 Some OS(ubuntu 14.10 etc) needs these packages. 
+
+## From conda-forge
+
+The [conda-forge](https://conda-forge.org) project provides an open-source package management ecosystem, written mostly in Python.
+
+The most efficient method to get s3fs is to install [Mambaforge](https://github.com/conda-forge/miniforge#mambaforge). Then run
+```bash
+mamba install -c conda-forge s3fs-fuse
+```
+Alternatively, install [Anaconda](https://docs.anaconda.com/anaconda/install/index.html), [Miniconda](https://docs.conda.io/en/latest/miniconda.html), or [Miniforge](https://github.com/conda-forge/miniforge), and run
+```bash
+conda install -c conda-forge s3fs-fuse
+```
+
+Any issues should be reported to the conda-forge [s3fs-fuse feedstock](https://github.com/conda-forge/s3fs-fuse-feedstock).
