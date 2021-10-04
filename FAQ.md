@@ -6,7 +6,7 @@
 - /var/log/messages
 - an entry in /etc/fstab (optional - ** requires fuse to be fully installed ** issue #115)
 - the file $HOME/.passwd-s3fs or /etc/passwd-s3fs (optional)
-- the folder specified by use_cache (optional) a local file cache automatically maintained by s3fs, enabled with "use_cache" option, e.g., -ouse_cache=/tmp
+- the folder specified by use_cache (optional) a local file cache automatically maintained by s3fs, enabled with "use_cache" option, e.g., -o use_cache=/tmp
 - the file mime.types
   * This file is used for map of file extensions to Content-types
   * on Fedora /etc/mime.types comes from mailcap, so, you can either (a) create this file yourself or (b) do a yum install mailcap
