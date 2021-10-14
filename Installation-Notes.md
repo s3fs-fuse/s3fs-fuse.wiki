@@ -144,6 +144,30 @@ sudo make install
 ````
 This will install the executable at ```/usr/local/bin/s3fs```, and the man page at ```/usr/local/share/man/man1/s3fs.1```
 
+## Mac OSX
+
+Assuming you have installed Homebrew, you'll need to install these dependency packages:
+
+- fuse
+- automake
+- gcc
+- curl
+- libxml2
+- pkg-config
+- openssl
+
+And as noted in the output of the openssl install, you'll need to set these environment variables:
+
+```bash
+  export LDFLAGS="-L/usr/local/opt/openssl@3/lib"
+  export CPPFLAGS="-I/usr/local/opt/openssl@3/include"
+  export PKG_CONFIG_PATH="/usr/local/opt/openssl@3/lib/pkgconfig"
+```
+
+Then you should be able to follow the [standard compilation instructions](https://github.com/s3fs-fuse/s3fs-fuse/blob/master/COMPILATION.md).
+
+Users on Apple Silicon M1 Macs have reported the need to ensure that the terminal is not opened using Rosetta. If you're unsure, it's probably safe to try compiling anyway. If compilation fails with an error like "ld: symbol(s) not found for architecture x86_64" then you may need to investigate disabling Rosetta.
+
 # Explanatory note
 ### Common for building(*1, *2)
 Latest master branch supports three libraries about SSL, those are OpenSSL, NSS and GnuTLS(gcrypt and nettle).
