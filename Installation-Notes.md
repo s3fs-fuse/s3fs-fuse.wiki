@@ -148,7 +148,7 @@ This will install the executable at ```/usr/local/bin/s3fs```, and the man page 
 
 Assuming you have installed Homebrew, you'll need to install these dependency packages:
 
-- fuse
+- macfuse
 - automake
 - gcc
 - curl
