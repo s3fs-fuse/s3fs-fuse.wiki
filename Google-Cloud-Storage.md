@@ -15,6 +15,7 @@ s3fs ${YOUR_BUCKET_NAME} ${YOUR_MOUNT_POINT} \
 ### First, install s3fs-fuse (includes dummy Debian package creation)
 
 You have to have fpm (https://github.com/jordansissel/fpm) installed:
+
     apt-get install ruby ruby-dev
     gem install fpm
 
