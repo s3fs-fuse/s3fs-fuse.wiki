@@ -59,6 +59,13 @@ echo SERVICEINSTANCEID:APIKEY > /path/to/passwd
 
 The Service Instance ID is only required when using the `-o create_bucket` option.
 
+## iDrive
+
+```
+s3fs BUCKET PATH \
+    -o url=https://s3.us-west-1.idrivecloud.io
+```
+
 ## Minio
 
 ```
