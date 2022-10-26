@@ -85,6 +85,17 @@ s3fs BUCKET PATH \
 
 For details on how to get tenant-id, region-id and AWSACCESSKEYID/AWSSECRETACCESSKEY values please follow this post [Using Oracle Cloud Object Storage as Docker Volume](https://marcelo-ochoa.medium.com/using-oracle-cloud-object-storage-as-docker-volume-3ec7882f51b7).
 
+## Qiniu
+
+```
+s3fs BUCKET PATH \
+    -o url=https://s3-cn-east-1.qiniucs.com \
+    -o use_path_request_style
+```
+
+* [more docs](https://developer.qiniu.com/kodo/4096/s3-compatible-sdk#6)
+* [endpoints](https://developer.qiniu.com/kodo/4088/s3-access-domainname)
+
 ## S3Proxy
 
 [S3Proxy](https://github.com/gaul/s3proxy) allows mounting non-S3 buckets, e.g., Microsoft Azure Blob.
