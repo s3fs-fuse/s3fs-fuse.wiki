@@ -115,6 +115,16 @@ s3fs BUCKET PATH \
 
 * [Scaleway documentation](https://www.scaleway.com/en/docs/object-storage-with-s3fs/)
 
+## Serverius EuroStack
+
+```
+s3fs BUCKET PATH \
+    -o url=https://sdc1.storage.serverius.net
+    -o use_path_request_style
+```
+
+See for further information [the Serverius knowledgebase](https://my.serverius.net/knowledgebase/40/EuroStack).
+
 ## Tencent Cloud Object Store
 
 ```
