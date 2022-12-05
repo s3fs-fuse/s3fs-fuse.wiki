@@ -221,7 +221,7 @@ This option is exclusive with stat_cache_expire, and is left for compatibility w
 #### **nomultipart**
 - disable multipart uploads.
 
-#### **multireq_max** (default="500")
+#### **multireq_max** (default="20")
 - maximum number of parallel request for listing objects.
 
 #### **parallel_count** (default="5")
