@@ -414,13 +414,11 @@ Older changes list is in [GoogleCodes](https://code.google.com/p/s3fs/source/lis
 
 Here is a list of other Amazon S3 filesystems:
 
-- ElasticDrive
-- PersistentFS
-- ~https://fedorahosted.org/s3fs/~ _fedorahosted.org was retired on March 1st, 2017_
-- ~http://code.google.com/p/s3fs-fuse/~ _not updated since 2009_
-- ~http://s3backer.googlecode.com~ _Google 404. "That’s an error."_
-- ~https://github.com/s3ql/s3ql/~ _"This repository has been archived by the owner [...] It is now read-only."_
-- https://github.com/danilop/yas3fs
+- ~http://code.google.com/p/s3fs-fuse/~ - old home of s3fs
+- [goofys](https://github.com/kahing/goofys)
+- [s3backer](https://github.com/archiecobbs/s3backer)
+- [s3ql](https://github.com/s3ql/s3ql/) (archived)
+- [yas3fs](https://github.com/danilop/yas3fs)
 
 Other tools that combine with s3fs in useful ways:
 
