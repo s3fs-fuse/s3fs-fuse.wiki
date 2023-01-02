@@ -416,10 +416,10 @@ Here is a list of other Amazon S3 filesystems:
 
 - ElasticDrive
 - PersistentFS
-- https://fedorahosted.org/s3fs/
-- http://code.google.com/p/s3fs-fuse/
-- http://s3backer.googlecode.com
-- http://code.google.com/p/s3ql
+- ~https://fedorahosted.org/s3fs/~ _fedorahosted.org was retired on March 1st, 2017_
+- ~http://code.google.com/p/s3fs-fuse/~ _not updated since 2009_
+- ~http://s3backer.googlecode.com~ _Google 404. "That’s an error."_
+- ~https://github.com/s3ql/s3ql/~ _"This repository has been archived by the owner [...] It is now read-only."_
 - https://github.com/danilop/yas3fs
 
 Other tools that combine with s3fs in useful ways:
