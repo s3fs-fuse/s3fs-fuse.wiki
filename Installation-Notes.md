@@ -163,6 +163,8 @@ And as noted in the output of the openssl install, you'll need to set these envi
   export CPPFLAGS="-I/usr/local/opt/openssl@3/include"
   export PKG_CONFIG_PATH="/usr/local/opt/openssl@3/lib/pkgconfig"
 ```
+_Depending on where Homebrew was installed, the `/usr/local` path above should be replaced with `/opt/homebrew`._
+_Please check your Homebrew environment and replace the above._
 
 Then you should be able to follow the [standard compilation instructions](https://github.com/s3fs-fuse/s3fs-fuse/blob/master/COMPILATION.md).
 
