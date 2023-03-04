@@ -134,6 +134,14 @@ s3fs BUCKET PATH \
 
 * [endpoints](https://cloud.tencent.com/document/product/436/6224)
 
+## Vultr
+```
+s3fs BUCKET PATH \
+    -o url=https://[REIGON].vultrobjects.com
+```
+
+For example, Silicon Valley (sjc1) would be `https://sjc1.vultrobjects.com`.
+
 ## Wasabi
 
 ```
@@ -149,4 +157,3 @@ s3fs BUCKET PATH \
     -o url=https://storage.yandexcloud.net \
     -o use_path_request_style
 ```
-
