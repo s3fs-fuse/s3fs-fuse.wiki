@@ -20,6 +20,14 @@ s3fs BUCKET PATH \
 * [endpoint instructions](https://secure.backblaze.com/b2_buckets.htm)
 * [b2_fuse](https://github.com/sondree/b2_fuse)
 
+## Cloudflare R2
+
+```
+s3fs BUCKET PATH \
+    -o url="https://[account-id].r2.cloudflarestorage.com" \
+    -o endpoint=auto
+```
+
 ## DreamObjects
 
 ```
