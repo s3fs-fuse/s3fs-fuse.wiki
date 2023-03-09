@@ -25,6 +25,7 @@ s3fs BUCKET PATH \
 ```
 s3fs BUCKET PATH \
     -o url="https://[account-id].r2.cloudflarestorage.com" \
+    -o nomultipart \
     -o endpoint=auto
 ```
 
