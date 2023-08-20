@@ -134,6 +134,13 @@ s3fs BUCKET PATH \
 
 See for further information [the Serverius knowledgebase](https://my.serverius.net/knowledgebase/40/EuroStack).
 
+## Synology C2 Object Storage
+
+```
+s3fs BUCKET PATH \
+    -o url=https://eu-002.s3.synologyc2.net
+```
+
 ## Tencent Cloud Object Store
 
 ```
