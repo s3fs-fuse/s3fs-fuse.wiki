@@ -83,6 +83,20 @@ s3fs BUCKET PATH \
     -o use_path_request_style
 ```
 
+## NetApp StorageGRID
+
+```
+s3fs BUCKET PATH \
+    -o url=https://[api node]:8082 \ 
+    -o use_path_request_style
+```
+
+Additional proven settings for transferring many large files:
+
+```
+-o readwrite_timeout=210,multipart_size=250,multipart_threshold=5120,parallel_count=20,tmpdir=[large directory for temp files]/,dbglevel=warn
+```
+
 ## Oracle Cloud Object Storage
 
 ```
