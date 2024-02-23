@@ -152,9 +152,9 @@ uses the master key which you manage in AWS KMS.
 You can use "k" for short "kmsid".  
 If you can specify SSE-KMS type with your 'kms id' in AWS KMS, you can set it after "kmsid:"(or "k:").  
 If you specify only "kmsid"("k"), you need to set AWSSSEKMSID environment which value is 'kms id'.  
-- **notice**  
-You must be careful about that you can not use the KMS id which is not same EC2 region.
-
+  - **notice**  
+You must be careful about that you can not use the KMS id which is not same EC2 region.  
+And your endpoints must use Secure Sockets Layer(SSL) or Transport Layer Security(TLS).  
 #### **load_sse_c** - specify SSE-C keys
 - Specify the custom-provided encryption keys file path for decrypting at downloading.  
 If you use the custom-provided encryption key at uploading, you specify with "use_sse=custom".  
