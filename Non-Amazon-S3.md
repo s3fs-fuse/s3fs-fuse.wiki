@@ -179,7 +179,7 @@ s3fs BUCKET PATH \
     -o url=https://s3.wasabisys.com
 ```
 
-* [Wasabi documentation](https://docs.wasabi.com/docs/how-do-i-use-s3fs-with-wasabi?highlight=s3fs)
+* [Wasabi documentation](https://docs.wasabi.com/docs/how-do-i-use-s3fs-with-wasabi)
 
 ## Yandex Cloud
 ```
