@@ -48,6 +48,7 @@ Here is [a Dockerfile which will build a `.deb` package for s3fs based on a give
 Tested on Rocky Linux 8
 
 **Note:** This procedure does NOT work for RHEL6/CentOS 6, as s3fs does not support such distributions since v1.87
+
 **Note:** This procedure does NOT work for RHEL7/CentOS7, as s3fs v1.97 requrires fuse3 and a modern gcc-c++ >= 6.1.0. While FUSE3 is available, gcc is too old.
 
 ```bash
