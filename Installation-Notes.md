@@ -43,15 +43,16 @@ sudo make install
 
 Here is [a Dockerfile which will build a `.deb` package for s3fs based on a given commit](https://github.com/maresb/docker-build-s3fs). The resulting files are also available for download.
 
-## Fedora / CentOS / RHEL
+## Fedora / CentOS / RHEL / Rocky Linux / AlmaLinux / etc
 
-Tested on Fedora 28 and CentOS 7.
+Tested on Rocky Linux 8
 
 **Note:** This procedure does NOT work for RHEL6/CentOS 6, as s3fs does not support such distributions since v1.87
+**Note:** This procedure does NOT work for RHEL7/CentOS7, as s3fs v1.97 requrires fuse3 and a modern gcc-c++ >= 6.1.0. While FUSE3 is available, gcc is too old.
 
 ```bash
-yum install gcc libstdc++-devel gcc-c++ fuse fuse-devel curl-devel libxml2-devel mailcap git automake make
-yum install openssl-devel # See (*2)
+dnf install gcc libstdc++-devel gcc-c++ fuse3 fuse3-devel curl-devel libxml2-devel mailcap git automake make
+dnf install openssl-devel # See (*2)
 git clone https://github.com/s3fs-fuse/s3fs-fuse
 cd s3fs-fuse/
 ./autogen.sh
@@ -60,6 +61,25 @@ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
 make
 sudo make install
 ```
+
+## RHEL7/CentOS7/etc
+
+**WARNING**: s3fs 1.97 stared requiring FUSE3 and gcc-c++ >= 6.1.0. You need to use v1.96
+
+```bash
+sed -i -e '/^mirrorlist/d;/^#baseurl=/{s,^#,,;s,/mirror,/vault,;}' /etc/yum.repos.d/CentOS*.repo # You need the vault repositories, as the old repositories are gone
+yum install gcc libstdc++-devel gcc-c++ fuse3 fuse3-devel curl-devel libxml2-devel mailcap git automake make
+yum install openssl-devel # See (*2)
+git clone https://github.com/s3fs-fuse/s3fs-fuse
+cd s3fs-fuse/
+git checkout v1.96
+./autogen.sh
+export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+./configure --prefix=/usr --with-openssl # See (*1)
+make
+sudo make install
+```
+NOTE: On paper CentOS7 has a [newer gcc-c++ available](https://github.com/s3fs-fuse/s3fs-fuse/issues/2772#issuecomment-3856672275) via `devtoolset-7`, but still it [fails to build](https://github.com/s3fs-fuse/s3fs-fuse/issues/2772#issuecomment-3868137428). If you find how to fix it, feel free to updat this wiki.
 
 ### RHEL6/CentOS 6 (s3fs version >= 1.74)  
 
@@ -88,6 +108,7 @@ Now you can compile in the same way you would do for RHEL7/CentOS 7, but adding 
 ```bash
 git clone https://github.com/s3fs-fuse/s3fs-fuse
 cd s3fs-fuse/
+git checkout v1.86
 ./autogen.sh
 export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
 ./configure --prefix=/usr --with-openssl # See (*1)
