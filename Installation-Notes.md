@@ -43,7 +43,7 @@ sudo make install
 
 Here is [a Dockerfile which will build a `.deb` package for s3fs based on a given commit](https://github.com/maresb/docker-build-s3fs). The resulting files are also available for download.
 
-## Fedora / CentOS / RHEL / Rocky Linux / AlmaLinux / etc
+## Fedora / CentOS / RHEL / Rocky Linux / AlmaLinux / etc 8 or newer
 
 Tested on Rocky Linux 8
 
@@ -65,15 +65,18 @@ sudo make install
 
 ## RHEL7/CentOS7/etc
 
-**WARNING**: s3fs 1.97 stared requiring FUSE3 and gcc-c++ >= 6.1.0. You need to use v1.96
+**WARNING**: s3fs 1.97 stared requiring FUSE3 and gcc-c++ >= 6.1.0. FUSE3 is provided by the "extra" repositories, and you can get a gcc-c++ version recent enough from the Software Collection repository. Be aware, however, that future versions of s3fs could break the support for CentOS7 and you are strongly encouraged to upgrade your OS.
 
 ```bash
 sed -i -e '/^mirrorlist/d;/^#baseurl=/{s,^#,,;s,/mirror,/vault,;}' /etc/yum.repos.d/CentOS*.repo # You need the vault repositories, as the old repositories are gone
 yum install gcc libstdc++-devel gcc-c++ fuse3 fuse3-devel curl-devel libxml2-devel mailcap git automake make
 yum install openssl-devel # See (*2)
+yum install centos-release-scl-rh # Install the software collection repository
+sed -i -e '/^mirrorlist/d;/^#baseurl=/{s,^#,,;s,/mirror,/vault,;}' /etc/yum.repos.d/CentOS-SCLo-scl-rh.repo  # Change the software collection repository to use the vault as well
+yum install devtoolset-7 # devtoolset-7, includes also a gcc version recent enough.
 git clone https://github.com/s3fs-fuse/s3fs-fuse
 cd s3fs-fuse/
-git checkout v1.96
+export CXX=/opt/rh/devtoolset-7/root/usr/bin/g++ # Use gcc-c+ from devtoolset-7
 ./autogen.sh
 export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
 ./configure --prefix=/usr --with-openssl # See (*1)
