@@ -43,7 +43,9 @@ sudo make install
 
 Here is [a Dockerfile which will build a `.deb` package for s3fs based on a given commit](https://github.com/maresb/docker-build-s3fs). The resulting files are also available for download.
 
-## Fedora / CentOS / RHEL / Rocky Linux / AlmaLinux / etc 8 or newer
+## Fedora / CentOS / RHEL / Rocky Linux / AlmaLinux / etc
+
+### Version 8 or newer (including Fedora)
 
 Tested on Rocky Linux 8
 
@@ -63,7 +65,7 @@ make
 sudo make install
 ```
 
-## RHEL7/CentOS7/etc
+## Version 7
 
 **WARNING**: s3fs 1.97 stared requiring FUSE3 and gcc-c++ >= 6.1.0. FUSE3 is provided by the "extra" repositories, and you can get a gcc-c++ version recent enough from the Software Collection repository. Be aware, however, that future versions of s3fs could break the support for CentOS7 and you are strongly encouraged to upgrade your OS.
 
@@ -85,7 +87,7 @@ sudo make install
 ```
 NOTE: On paper CentOS7 has a [newer gcc-c++ available](https://github.com/s3fs-fuse/s3fs-fuse/issues/2772#issuecomment-3856672275) via `devtoolset-7`, but still it [fails to build](https://github.com/s3fs-fuse/s3fs-fuse/issues/2772#issuecomment-3868137428). If you find how to fix it, feel free to updat this wiki.
 
-### RHEL6/CentOS 6 (s3fs version >= 1.74)  
+### Version 6 (s3fs version >= 1.74)  
 
 **WARNING**: s3fs 1.87 removed the support for [RHEL6/CentOS6](https://github.com/s3fs-fuse/s3fs-fuse/issues/1354). If you want to use s3fs on RHEL/CentOS6 the last version you can compile is 1.86
 
