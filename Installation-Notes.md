@@ -49,10 +49,6 @@ Here is [a Dockerfile which will build a `.deb` package for s3fs based on a give
 
 Tested on Rocky Linux 8
 
-**Note:** This procedure does NOT work for RHEL6/CentOS 6, as s3fs does not support such distributions since v1.87
-
-**Note:** This procedure does NOT work for RHEL7/CentOS7, as s3fs v1.97 requrires fuse3 and a modern gcc-c++ >= 6.1.0. While FUSE3 is available, gcc is too old.
-
 ```bash
 dnf install gcc libstdc++-devel gcc-c++ fuse3 fuse3-devel curl-devel libxml2-devel mailcap git automake make
 dnf install openssl-devel # See (*2)
@@ -65,7 +61,7 @@ make
 sudo make install
 ```
 
-## Version 7
+### Version 7
 
 **WARNING**: s3fs 1.97 stared requiring FUSE3 and gcc-c++ >= 6.1.0. FUSE3 is provided by the "extra" repositories, and you can get a gcc-c++ version recent enough from the Software Collection repository. Be aware, however, that future versions of s3fs could break the support for CentOS7 and you are strongly encouraged to upgrade your OS.
 
@@ -85,7 +81,7 @@ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
 make
 sudo make install
 ```
-NOTE: On paper CentOS7 has a [newer gcc-c++ available](https://github.com/s3fs-fuse/s3fs-fuse/issues/2772#issuecomment-3856672275) via `devtoolset-7`, but still it [fails to build](https://github.com/s3fs-fuse/s3fs-fuse/issues/2772#issuecomment-3868137428). If you find how to fix it, feel free to updat this wiki.
+NOTE: On paper CentOS7 has a [newer gcc-c++ available](https://github.com/s3fs-fuse/s3fs-fuse/issues/2772#issuecomment-3856672275) via `devtoolset-7`, but still it [fails to build](https://github.com/s3fs-fuse/s3fs-fuse/issues/2772#issuecomment-3868137428). If you find how to fix it, feel free to update this wiki.
 
 ### Version 6 (s3fs version >= 1.74)  
 
