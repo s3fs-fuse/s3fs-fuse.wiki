@@ -83,6 +83,16 @@ s3fs BUCKET PATH \
     -o use_path_request_style
 ```
 
+## Neon
+
+```
+s3fs BUCKET PATH \
+    -o url=https://br-[BRANCH-ID].storage.[CELL].[REGION].aws.neon.tech \
+    -o use_path_request_style
+```
+
+Each Neon branch has its own endpoint, shown as the [S3 endpoint on the branch's Storage page](https://neon.com/docs/storage/get-started#find-your-branch-endpoint), for example `https://br-example-123456.storage.c-5.us-east-2.aws.neon.tech`.
+
 ## NetApp StorageGRID
 
 ```
